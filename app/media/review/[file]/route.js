@@ -5,9 +5,10 @@ import { studentMediaEnabled } from '@/components/homepage/media-server.js';
 const allowed = new Set([
   'classroom-wide-384.webp', 'classroom-wide-640.webp', 'classroom-wide-768.webp', 'classroom-wide-1280.webp',
   'classroom-hero-poster-512.webp', 'classroom-hero-poster-1024.webp',
-  'classroom-portrait-480.webp', 'classroom-portrait-trimmed-poster.webp', 'classroom-portrait-trimmed.webm',
   'classroom-study-clip-poster.webp', 'classroom-study-clip.webm',
   'equbal-community-800.webp', 'equbal-community-1600.webp',
+  'swaraj-240.webp', 'sachit-shankaran-240.webp', 'shreya-mohun-240.webp', 'livia-susheel-240.webp', 'aarav-sharma-240.webp',
+  'swaraj-480.webp', 'sachit-shankaran-480.webp', 'shreya-mohun-480.webp', 'livia-susheel-480.webp', 'aarav-sharma-480.webp',
 ]);
 
 export const runtime = 'nodejs';

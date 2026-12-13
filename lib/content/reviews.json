@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "name": "Itish Mishra",
+    "rating": 5,
+    "text": "one of the best classes in kharadi. must join!!"
+  },
+  {
+    "name": "Kush Agarwal",
+    "rating": 5,
+    "text": "Studying with Eqbal sir was indeed a splendid experience. He always teaches with overwhelming charisma which can't be expressed in words. He makes maths a fun subject and explains even the most brain wracking topics as if they are a piece …"
+  },
+  {
+    "name": "Yash Tyagi",
+    "rating": 5,
+    "text": "It is a good class to get special attention\nAlso great teachers also.\nLoved it"
+  },
+  {
+    "name": "Prajwal Waghmare",
+    "rating": 5,
+    "text": "Awsome teaching with lot of fun"
+  }
+]

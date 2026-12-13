@@ -86,7 +86,6 @@ export function Educator() {
 }
 
 export function GoogleReviews() {
-  const showExcerpts = process.env.NODE_ENV === 'development';
   return <section className="review-feature page-pad" aria-labelledby="review-heading" data-reveal>
     <div className="review-header">
       <div>
@@ -97,7 +96,7 @@ export function GoogleReviews() {
         <a className="vector-link" href={listing} target="_blank" rel="noopener noreferrer">Read Google reviews <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    {showExcerpts && reviews.length > 0 && <ReviewRibbon animated={reviews.length >= 4}>
+    {reviews.length > 0 && <ReviewRibbon animated={reviews.length >= 4}>
       {reviews.map(review => (
         <figure key={review.name + review.text} className="review-card">
           <div className="review-card-head">

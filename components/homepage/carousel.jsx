@@ -11,7 +11,6 @@ export function Carousel({ chapters, children }) {
     const slides = [...viewport.children];
     const buttons = [...region.querySelectorAll('[data-banner-go]')];
     const controls = region.querySelector('.banner-controls');
-    const toggle = region.querySelector('[data-banner-toggle]');
     const status = region.querySelector('[data-banner-status]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const last = slides.length - 1;
@@ -19,7 +18,6 @@ export function Carousel({ chapters, children }) {
     const { signal } = controller;
     let active = -1;
     let target;
-    let paused = false;
     let touching = false;
     let inView = false;
     let advanceTimer;
@@ -68,17 +66,10 @@ export function Carousel({ chapters, children }) {
 
     function schedule() {
       clearTimeout(advanceTimer);
-      const keyboardFocus = region.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-      if (!paused && !touching && !keyboardFocus && inView && !document.hidden && !reduce.matches && !target) {
+      const interacting = region.matches(':focus-within') || (matchMedia('(hover: hover)').matches && region.matches(':hover'));
+      if (!touching && !interacting && inView && !document.hidden && !reduce.matches && !target) {
         advanceTimer = setTimeout(() => move(active + 1), 7200);
       }
-    }
-
-    function syncRotation() {
-      toggle.hidden = reduce.matches;
-      toggle.dataset.paused = String(paused);
-      toggle.setAttribute('aria-label', paused ? 'Play photo rotation' : 'Pause photo rotation');
-      schedule();
     }
 
     function move(index, manual = false) {
@@ -133,18 +124,17 @@ export function Carousel({ chapters, children }) {
     }, { signal });
     region.addEventListener('focusin', schedule, { signal });
     region.addEventListener('focusout', () => queueMicrotask(schedule), { signal });
-    toggle.addEventListener('click', () => { paused = !paused; syncRotation(); }, { signal });
-    region.querySelector('[data-banner-previous]').addEventListener('click', () => move(active - 1, true), { signal });
-    region.querySelector('[data-banner-next]').addEventListener('click', () => move(active + 1, true), { signal });
+    region.addEventListener('mouseenter', schedule, { signal });
+    region.addEventListener('mouseleave', schedule, { signal });
     for (const [index, button] of buttons.entries()) button.addEventListener('click', () => move(index, true), { signal });
     document.addEventListener('visibilitychange', schedule, { signal });
-    reduce.addEventListener('change', syncRotation, { signal });
+    reduce.addEventListener('change', schedule, { signal });
 
     region.closest('.photo-hero').dataset.ready = '';
     offsetTo(slides[0]);
     select(0);
     controls.hidden = false;
-    syncRotation();
+    schedule();
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.intersectionRatio >= .35;
       schedule();
@@ -164,15 +154,8 @@ export function Carousel({ chapters, children }) {
     <div id="banner-window" className="banner-window" tabIndex={0} role="region" aria-label="Classroom stories">{children}</div>
     <div className="banner-footer">
       <div className="banner-controls" hidden>
-        <button className="banner-toggle" type="button" data-banner-toggle aria-label="Pause photo rotation" aria-controls="banner-window">
-          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path className="banner-pause-icon" d="M9 5v14m6-14v14"/><path className="banner-play-icon" d="m9 5 10 7-10 7Z"/></svg>
-        </button>
         <div className="banner-chapters" role="group" aria-label="Choose a story">
           {chapters.map(({ key, label }, index) => <button key={key} className="banner-dot" type="button" data-banner-go={index} aria-label={label} aria-controls="banner-window" />)}
-        </div>
-        <div className="banner-arrows" role="group" aria-label="Browse stories">
-          <button type="button" data-banner-previous aria-label="Previous photo" aria-controls="banner-window"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-          <button type="button" data-banner-next aria-label="Next photo" aria-controls="banner-window"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </div>
       </div>
       <noscript><nav className="banner-fallback" aria-label="Choose a story">{chapters.map(({ key, label }) => <a key={key} className="banner-dot" href={`#banner-${key}`} aria-label={label} />)}</nav></noscript>
