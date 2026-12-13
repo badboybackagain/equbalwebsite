@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Footer, Header } from '@/components/layout/site.jsx';
+import { ClassRangeText, Footer, Header } from '@/components/layout/site.jsx';
 import { categories, journalLanding, visibleArticles } from '@/lib/content/journal.js';
 import { indexable, pageMetadata } from '@/lib/seo/site.js';
 import JournalBrowser from '@/components/journal/journal-browser.jsx';
@@ -21,10 +21,19 @@ export default function Journal() {
         <h1><span>Mathematics,</span><span> in context.</span></h1>
         <p>{journalLanding.description}</p>
       </div>
-      <div className="journal-mast-note"><p>{journalLanding.audienceNote}</p></div>
+      <div className="journal-mast-note"><p><ClassRangeText>{journalLanding.audienceNote}</ClassRangeText></p></div>
       <span className="journal-edition">Kharadi · Pune · India</span>
     </header>
     <JournalBrowser articles={visibleArticles} categories={categories} />
-    <aside className="journal-publisher"><p className="eyebrow">Mathematics coaching in Kharadi</p><h2>{journalLanding.enquiryHeading}</h2><p>{journalLanding.enquiryCopy}</p><Link className="button" href={journalLanding.ctaRoute}>{journalLanding.ctaLabel} <span aria-hidden="true">↗</span></Link></aside>
+    <aside className="journal-publisher" aria-labelledby="journal-enquiry">
+      <div>
+        <p className="eyebrow">Mathematics coaching in Kharadi</p>
+        <h2 id="journal-enquiry">{journalLanding.enquiryHeading}</h2>
+        <p><ClassRangeText>{journalLanding.enquiryCopy}</ClassRangeText></p>
+      </div>
+      <Link className="journal-enquiry-link" href={journalLanding.ctaRoute}>
+        {journalLanding.ctaLabel} <span aria-hidden="true">↗</span>
+      </Link>
+    </aside>
   </main><Footer /></>;
 }

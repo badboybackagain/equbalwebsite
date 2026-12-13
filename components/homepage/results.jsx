@@ -9,12 +9,15 @@ const entries = [
   { year: '2022–23', board: 'CBSE and ICSE poster', score: '97.6' },
 ];
 
-export function ResultsArchive({ pageHeading = false, showArchiveLink = false }) {
-  const Heading = pageHeading ? 'h1' : 'h2';
+export const resultYears = entries.map(({ year }) => year);
+
+export function ResultsArchive({ standalone = false, showArchiveLink = false }) {
   return <section className="results page-pad" id="results" aria-labelledby="results-title" data-reveal>
     <div className="result-head" data-study-title>
-      <div><p className="eyebrow">The achievement record</p><Heading id="results-title">Follow the evidence.</Heading></div>
-      <p>See Class 10 overall scores and Mathematics subject marks by academic year.</p>
+      {standalone ? <h2 id="results-title">Results by academic year</h2> : <>
+        <div><p className="eyebrow">The achievement record</p><h2 id="results-title">Follow the evidence.</h2></div>
+        <p>See Class 10 overall scores and Mathematics subject marks by academic year.</p>
+      </>}
     </div>
     <TabGroup>
       <div className="year-nav" data-tab-list aria-label="Academic year">
@@ -45,11 +48,11 @@ export function ResultsArchive({ pageHeading = false, showArchiveLink = false })
           </div>}
           <div className="result-source">
             <details><summary>About the {year} result</summary><p>The overall percentage is the highest shown on the {year} Class 10 results poster.</p></details>
-            <div className="result-links">
+            {!standalone && <div className="result-links">
               <Link href={programmePath(10)}>Class 10 programme</Link>
               <Link href={index === 0 ? cbsePath : programmesPath}>Board information</Link>
               {showArchiveLink && <Link href="/results">Full results archive</Link>}
-            </div>
+            </div>}
           </div>
         </article>)}
       </div>

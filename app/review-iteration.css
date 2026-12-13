@@ -1723,3 +1723,6 @@ body.concept-a{
   .motion-ready .brand-hero :is(.brand-hero-label,.brand-hero-deck,.review-actions,.brand-grade-line),
   .motion-ready .class-seven-hero :is(.class-hero-deck,.button){animation:none}
 }
+@media(max-width:1024px){
+  .desktop-primary-nav .primary-link-icon{display:none}
+}

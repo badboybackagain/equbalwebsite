@@ -4,9 +4,34 @@
 .public-masthead ol, .contact-hero nav ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: .91rem; }
 .public-masthead li + li::before, .contact-hero nav li + li::before { content: '/'; margin-right: 8px; }
 .public-masthead h1 { margin: .18em 0 .3em; max-width: 15ch; font-size: clamp(2.75rem, 7vw, 6rem); letter-spacing: -.065em; line-height: .97; }
+.public-masthead[data-programmes] {
+  display: grid;
+  gap: .65rem;
+  padding-block: clamp(1.25rem, 2vw, 2rem) clamp(1.5rem, 2.8vw, 2.75rem);
+}
+.public-masthead[data-programmes] nav { grid-column: 1 / -1; margin-bottom: .65rem; font-size: .875rem; }
+.public-masthead[data-programmes] .eyebrow { margin: 0; }
+.public-masthead[data-programmes] h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2rem, 3.65vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.1;
+}
+.public-masthead[data-programmes] > p:last-child { color: var(--muted); line-height: 1.55; text-wrap: balance; }
+.public-masthead[data-programmes] + .public-body { padding-block-start: clamp(1.5rem, 2.8vw, 2.75rem); }
+@media (min-width: 64rem) {
+  .public-masthead[data-programmes] { grid-template-columns: 1fr 30%; column-gap: 3rem; }
+  .public-masthead[data-programmes] > p:last-child {
+    grid-area: 2 / 2 / 4 / 3;
+    align-self: center;
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid var(--rule);
+  }
+}
 .public-body { padding-block: clamp(38px, 6vw, 86px); display: grid; place-items: start; gap: 34px; }
 .public-body:has(> .public-related:only-child) { padding-block: clamp(1.25rem, 3vw, 2.25rem); }
-.public-enquiry-target { width: 100%; scroll-margin-top: 5rem; }
 .public-body section > h2 { margin-bottom: .35em; font-size: clamp(1.65rem, 3vw, 2.75rem); letter-spacing: -.04em; }
 .public-body section > p { max-width: 64ch; }
 .public-related { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { admissionsFormPath } from '@/lib/seo/routes.js';
 import { Film } from './film.jsx';
 import { privateMedia } from './media.js';
@@ -9,7 +8,7 @@ export function Classroom({ showStudentMedia }) {
       <p className="eyebrow">The classroom</p>
       <h2 id="classroom-title">Where questions<br />take shape.</h2>
       <p>{showStudentMedia ? 'Take a closer look at students working in class at Equbal Classes.' : 'Ask about maths classes in the Kharadi classroom.'}</p>
-      <Link className="study-entry vector-link" href={admissionsFormPath}>Enquire about classes <span aria-hidden="true">↗</span></Link>
+      <a className="study-entry vector-link" href={admissionsFormPath}>Enquire about classes <span aria-hidden="true">↗</span></a>
     </div>
     {showStudentMedia && <div className="classroom-media-pair">
       <div className="classroom-film-wrap" data-image-reveal>

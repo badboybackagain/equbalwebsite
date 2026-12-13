@@ -1,14 +1,21 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Calculator, ChartColumn, ChevronRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calculator, ChartColumn, ChevronRight, Info, MapPin } from 'lucide-react';
 import business from '@/docs/business-information.json';
 import { AdmissionsDialog } from './admissions-dialog.jsx';
 import { MobileNavigation } from './mobile-navigation.jsx';
 import { cbsePath, classSevenPath, icsePath, programmePath, programmesPath } from '@/lib/seo/routes.js';
 
+export function ClassRangeText({ children }) {
+  return children.split(/(\d+–\d+)/).map((part, index) =>
+    index % 2 ? <span key={index} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part
+  );
+}
+
 const sections = [
   ['Maths classes', programmesPath, Calculator],
   ['Results', '/results', ChartColumn],
   ['Journal', '/journal', BookOpen],
+  ['About Us', '/about', Info],
   ['Contact Us', '/contact', MapPin],
 ];
 const mathsRoutes = new Set([cbsePath, icsePath, ...business.classes.map(programmePath)]);

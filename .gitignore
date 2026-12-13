@@ -17,6 +17,7 @@ lead-backups/
 backups/
 leads.json
 !/data/leads.json
+!/app/submissions/leads.json/
 
 # Local review files and generated output
 /.codex/

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ProgrammeInstitute } from './programme-institute.jsx';
 import { classSeven, classSevenCurriculum, classSevenFaq } from '@/lib/content/programmes.js';
@@ -88,26 +87,6 @@ function Approaches() {
     <ol className="approach-path">{classSeven.map(({ id, label, approach, value }) => <li key={id} id={'approach-' + id}>
       <p className="eyebrow">{label}</p><h3>{approach}</h3><p>{value}</p>
     </li>)}</ol>
-  </section>;
-}
-
-export function ClassEducator() {
-  return <section className="programme-section class-seven-teacher page-pad" aria-labelledby="class-teacher-heading" data-reveal>
-    <figure className="class-educator-photo">
-      <div className="portrait-frame" data-image-reveal>
-        <Image src="/images/brand/equbal-sir.webp" alt="Equbal Sir" width={376} height={495} sizes="(max-width: 740px) 84vw, 360px" />
-        <span className="portrait-tag" aria-hidden="true">Engineer · M.Sc. Mathematics</span>
-      </div>
-    </figure>
-    <div>
-      <p className="eyebrow">Your mathematics educator</p><h2 id="class-teacher-heading">Learn with Equbal Sir.</h2>
-      <p className="teacher-qualification">Engineer · M.Sc. Mathematics</p>
-      <p>Equbal Sir brings 15 years of teaching experience to Equbal Classes. He is an Engineer with an M.Sc. in Mathematics. The institute has focused on mathematics in Kharadi since 2015.</p>
-      <div className="review-actions">
-        <Link className="vector-link" href="/about">About Equbal Classes <span aria-hidden="true">↗</span></Link>
-        <a className="vector-link" href={business.googleBusinessProfile.ownerSuppliedUrl}>Read Google reviews <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
   </section>;
 }
 
