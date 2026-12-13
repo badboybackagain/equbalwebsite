@@ -32,12 +32,12 @@
 body.concept-a{
   background:var(--white);
   color:var(--ink);
-  font-family:"Satoshi", "Space Grotesk", Arial,sans-serif;
-  --body:"Satoshi", "Space Grotesk", Arial,sans-serif;
-  --display:"Satoshi", "Space Grotesk", Arial,sans-serif;
-  --mono:"Satoshi", "Space Grotesk", Arial,sans-serif;
+  font-family:"Satoshi", Arial,sans-serif;
+  --body:"Satoshi", Arial,sans-serif;
+  --display:"Satoshi", Arial,sans-serif;
+  --mono:"Satoshi", Arial,sans-serif;
 }
-:where(.concept-a) :where(*, *::before, *::after){font-family:"Satoshi", "Space Grotesk", Arial,sans-serif}
+:where(.concept-a) :where(*, *::before, *::after){font-family:"Satoshi", Arial,sans-serif}
 :where(.concept-a) :is(h1,h2,h3){
   color:var(--heading-ink);
   font-weight:500;

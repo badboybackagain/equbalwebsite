@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build --webpack",
+    "dev": "node scripts/prepare-fonts.js && next dev",
+    "build": "node scripts/prepare-fonts.js && next build --webpack",
     "start": "next start",
     "leads:init": "node --conditions=react-server scripts/initializeLeads.js",
     "leads:check": "node --conditions=react-server scripts/checkLeads.js",

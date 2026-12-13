@@ -7,11 +7,22 @@
 @source "../app";
 @source "../components";
 
-
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-medium.woff2") format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 
@@ -21,8 +32,8 @@
   --color-cerulean: var(--accent);
   --color-antique-gold: var(--gold);
   --color-graph-paper: var(--paper);
-  --font-sans: "Satoshi", "Space Grotesk", sans-serif;
-  --font-heading: "Satoshi", "Space Grotesk", sans-serif;
+  --font-sans: "Satoshi", sans-serif;
+  --font-heading: "Satoshi", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -63,7 +74,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root { --font-eqbal: "Satoshi", "Space Grotesk"; --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0); --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0); --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0); --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0); --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0); --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0); --destructive: oklch(0.577 0.245 27.325); --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0); --chart-1: oklch(0.87 0 0); --chart-2: oklch(0.556 0 0); --chart-3: oklch(0.439 0 0); --chart-4: oklch(0.371 0 0); --chart-5: oklch(0.269 0 0); --radius: 0.625rem; --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.205 0 0); --sidebar-primary-foreground: oklch(0.985 0 0); --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0); --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0); }
+:root { --font-eqbal: "Satoshi"; --background: oklch(1 0 0); --foreground: oklch(0.145 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.145 0 0); --popover: oklch(1 0 0); --popover-foreground: oklch(0.145 0 0); --primary: oklch(0.205 0 0); --primary-foreground: oklch(0.985 0 0); --secondary: oklch(0.97 0 0); --secondary-foreground: oklch(0.205 0 0); --muted: oklch(0.97 0 0); --muted-foreground: oklch(0.556 0 0); --accent: oklch(0.97 0 0); --accent-foreground: oklch(0.205 0 0); --destructive: oklch(0.577 0.245 27.325); --border: oklch(0.922 0 0); --input: oklch(0.922 0 0); --ring: oklch(0.708 0 0); --chart-1: oklch(0.87 0 0); --chart-2: oklch(0.556 0 0); --chart-3: oklch(0.439 0 0); --chart-4: oklch(0.371 0 0); --chart-5: oklch(0.269 0 0); --radius: 0.625rem; --sidebar: oklch(0.985 0 0); --sidebar-foreground: oklch(0.145 0 0); --sidebar-primary: oklch(0.205 0 0); --sidebar-primary-foreground: oklch(0.985 0 0); --sidebar-accent: oklch(0.97 0 0); --sidebar-accent-foreground: oklch(0.205 0 0); --sidebar-border: oklch(0.922 0 0); --sidebar-ring: oklch(0.708 0 0); }
 
 :root{color-scheme:light;--pad:clamp(22px,5.5vw,88px);--body:Arial,sans-serif;--mono:"Cascadia Mono",Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
@@ -150,13 +161,13 @@ figcaption{font-size:12px;color:var(--ink);line-height:1.45;margin-top:8px}
 :root{--white:#FCFCFA;--ink:#15191E;--accent:#007FA3;--gold:#B99B59;--paper:#E8EFF0;--rule:#BACDD1;--display:var(--font-eqbal),Arial,sans-serif;--body:var(--display);--mono:var(--display)}
 
 /* One locally hosted family keeps site typography consistent without third-party requests. */
-:root { --font-eqbal: "Satoshi", "Space Grotesk"; --display: "Satoshi", "Space Grotesk", sans-serif; --body: "Satoshi", "Space Grotesk", sans-serif; --mono: "Satoshi", "Space Grotesk", sans-serif; }
-html, body, button, input, select, textarea { font-family: "Satoshi", "Space Grotesk", sans-serif; }
+:root { --font-eqbal: "Satoshi"; --display: "Satoshi", sans-serif; --body: "Satoshi", sans-serif; --mono: "Satoshi", sans-serif; }
+html, body, button, input, select, textarea { font-family: "Satoshi", sans-serif; }
 h1, h2, h3 { font-weight: 400; line-height: 1.04; letter-spacing: -.045em; }
 h1 { font-size: clamp(2.65rem, 5.4vw, 4.5rem); }
 h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
 h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
-.eyebrow, .brand small, .coordinates, .phase-control label, .result-date, .film-duration, .diagram-label { font-family: "Satoshi", "Space Grotesk", sans-serif; font-weight: 500; }
+.eyebrow, .brand small, .coordinates, .phase-control label, .result-date, .film-duration, .diagram-label { font-family: "Satoshi", sans-serif; font-weight: 500; }
 .site-head nav, .header-action, .button, .text-link, .public-related a { font-weight: 500; }
 .journal-list h2 a, .journal-article h1, .journal-mast h1 { text-decoration: none; }
 .journal-list h2 a:hover, .journal-article h1:hover { text-decoration: none; }
@@ -165,7 +176,7 @@ h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 .journal-article > section p, .journal-article > header > p { line-height: 1.7; }
 .class-hero-copy h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight: 300; line-height: 1.02; letter-spacing: -.05em; }
 .brand-hero h1, .public-masthead h1 { font-weight: 300; line-height: 1.02; letter-spacing: -.05em; }
-.operator h1, .operator h2, .operator h3 { font-family: "Satoshi", "Space Grotesk", sans-serif; }
+.operator h1, .operator h2, .operator h3 { font-family: "Satoshi", sans-serif; }
 .hero-a{padding-top:26px;padding-bottom:32px}
 .lab{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(390px,auto) auto;gap:10px 14px;border-bottom:1px solid var(--ink)}
 .lab-head{grid-column:1;grid-row:1;position:relative;z-index:2;padding-top:31px;align-self:start}

@@ -17,7 +17,7 @@
   --muted-foreground: #595956;
   background: var(--op-paper);
   color: var(--op-ink);
-  font-family: "Satoshi", "Space Grotesk", sans-serif;
+  font-family: "Satoshi", sans-serif;
   font-size: 15px;
   line-height: 1.45;
   min-height: 100dvh;

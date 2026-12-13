@@ -12,6 +12,6 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  preload('/fonts/space-grotesk.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  preload('/fonts/satoshi-regular.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return <html lang="en-IN" className="font-sans"><body className="concept concept-a concept-a-plus"><MotionReady />{children}</body></html>;
 }
