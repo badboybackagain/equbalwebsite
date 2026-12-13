@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ClassRangeText, Footer, Header } from '@/components/layout/site.jsx';
-import { categories, journalLanding, visibleArticles } from '@/lib/content/journal.js';
-import { indexable, pageMetadata } from '@/lib/seo/site.js';
+import { categories, journalLanding, articles } from '@/lib/content/journal.js';
+import { pageMetadata } from '@/lib/seo/site.js';
 import JournalBrowser from '@/components/journal/journal-browser.jsx';
 
 const journalMetadata = pageMetadata('/journal', journalLanding.seoTitle, journalLanding.metaDescription);
@@ -9,7 +9,6 @@ export const metadata = {
   ...journalMetadata,
   title: { absolute: journalLanding.seoTitle },
   openGraph: { ...journalMetadata.openGraph, title: journalLanding.seoTitle },
-  ...(indexable && !visibleArticles.some(article => article.publishedAt) && { robots: { index: false, follow: true } }),
 };
 
 export default function Journal() {
@@ -24,7 +23,7 @@ export default function Journal() {
       <div className="journal-mast-note"><p><ClassRangeText>{journalLanding.audienceNote}</ClassRangeText></p></div>
       <span className="journal-edition">Kharadi · Pune · India</span>
     </header>
-    <JournalBrowser articles={visibleArticles} categories={categories} />
+    <JournalBrowser articles={articles} categories={categories} />
     <aside className="journal-publisher" aria-labelledby="journal-enquiry">
       <div>
         <p className="eyebrow">Mathematics coaching in Kharadi</p>

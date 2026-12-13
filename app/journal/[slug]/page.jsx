@@ -5,16 +5,16 @@ import ArticleArtwork from '@/components/journal/article-artwork.jsx';
 import { Faq01 } from '@/components/shadcn-space/blocks/faq-01/faq.jsx';
 import RampExplorer from '@/components/journal/ramp-explorer.jsx';
 import ReadingProgress from '@/components/journal/reading-progress.jsx';
-import { visibleArticles } from '@/lib/content/journal.js';
-import { business, canonical, indexable, pageMetadata } from '@/lib/seo/site.js';
+import { articles } from '@/lib/content/journal.js';
+import { business, canonical, pageMetadata } from '@/lib/seo/site.js';
 
 export function generateStaticParams() {
-  return visibleArticles.map(({ slug }) => ({ slug }));
+  return articles.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const article = visibleArticles.find((item) => item.slug === slug);
+  const article = articles.find((item) => item.slug === slug);
   if (!article) return { robots: { index: false, follow: false } };
   const title = article.seoTitle || article.title;
   const metadata = pageMetadata(`/journal/${article.slug}`, title, article.metaDescription || article.description);
@@ -22,7 +22,6 @@ export async function generateMetadata({ params }) {
     ...metadata,
     title: { absolute: title },
     openGraph: { ...metadata.openGraph, title, type: 'article' },
-    ...(indexable && !article.publishedAt && { robots: { index: false, follow: false } }),
   };
 }
 
@@ -110,10 +109,10 @@ function SectionId({ heading }) {
 
 export default async function Article({ params }) {
   const { slug } = await params;
-  const article = visibleArticles.find((item) => item.slug === slug);
+  const article = articles.find((item) => item.slug === slug);
   if (!article) notFound();
   const related = (article.related || [])
-    .map((relatedSlug) => visibleArticles.find((item) => item.slug === relatedSlug))
+    .map((relatedSlug) => articles.find((item) => item.slug === relatedSlug))
     .filter(Boolean);
   const minutes = readingMinutes(article);
   const sources = article.sources || (article.source ? [{ title: article.source[0], url: article.source[1] }] : []);
