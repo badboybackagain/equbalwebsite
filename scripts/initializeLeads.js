@@ -1,11 +1,11 @@
 import { filePath, initializeStore } from '../lib/server/storage/file-store.js';
 
 try {
-  if (!['local', 'staging', 'production'].includes(process.env.EQBAL_DATA_ENV) || !process.env.LEADS_FILE_PATH) {
+  if (!process.env.LEADS_FILE_PATH) {
     throw new Error('configuration');
   }
   const path = filePath(process.env);
-  await initializeStore(path, { hosted: process.env.EQBAL_DATA_ENV !== 'local' });
+  await initializeStore(path, { hosted: true });
   console.log('Created and validated the empty private lead store.');
 } catch (error) {
   console.error(error.code === 'EEXIST'

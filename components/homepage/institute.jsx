@@ -86,7 +86,7 @@ export function Educator() {
 }
 
 export function GoogleReviews() {
-  const showExcerpts = process.env.EQBAL_DATA_ENV === 'local' || process.env.EQBAL_REVIEW_EXCERPTS_APPROVED === 'true';
+  const showExcerpts = process.env.NODE_ENV === 'development';
   return <section className="review-feature page-pad" aria-labelledby="review-heading" data-reveal>
     <div className="review-header">
       <div>

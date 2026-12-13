@@ -10,7 +10,6 @@ const messages = {
 try {
   if (!process.env.LEADS_FILE_PATH) throw new StorageError('configuration');
   const store = getStore();
-  if (store.kind !== 'file') throw new StorageError('configuration');
   await store.check();
   console.log('Lead store is readable, valid and writable by this process. No records changed.');
 } catch (error) {

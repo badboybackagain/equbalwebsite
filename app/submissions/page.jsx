@@ -185,7 +185,6 @@ function FilterForm({ filters, sources }) {
       <label>n8n webhook<select name="status" defaultValue={filters.status}>
         <option value="">All states</option>{Object.entries(deliveryLabels).map(([key, label]) =>
           <option key={key} value={key}>{key === 'failed' ? 'Failed (includes retries)' : label}</option>)}
-        <option value="scheduled">Retry scheduled</option>
       </select></label>
       <label className="operator-source-filter">Source page<select name="source" defaultValue={filters.source}>
         <option value="">All source pages</option>{selectedSources.map(source => <option key={source} value={source}>{source === 'unrecorded' ? 'Unrecorded' : source}</option>)}
@@ -200,7 +199,7 @@ function FilterForm({ filters, sources }) {
 
 function LeadRow({ lead, delivery }) {
   const admission = lead.status ?? 'new';
-  const notification = delivery?.status === 'failed' && delivery.nextAttemptAt ? 'Retry scheduled' : deliveryLabels[delivery?.status] || 'Unknown';
+  const notification = deliveryLabels[delivery?.status] || 'Unknown';
   const source = verifiedSourcePage(lead.sourcePage);
   const submitted = <time dateTime={lead.createdAt}>{istTime(lead.createdAt)}</time>;
   return <tr role="row">
@@ -238,10 +237,9 @@ function LeadRow({ lead, delivery }) {
             {delivery?.attempts > 0 && <li>Attempts {delivery.attempts}</li>}
             {delivery?.lastAttemptAt && <li>Last attempt <time dateTime={delivery.lastAttemptAt}>{istTime(delivery.lastAttemptAt)} IST</time></li>}
             {delivery?.failure && <li>{deliveryFailures[delivery.failure]}</li>}
-            {delivery?.nextAttemptAt && <li>Eligible for retry <time dateTime={delivery.nextAttemptAt}>{istTime(delivery.nextAttemptAt)} IST</time></li>}
             {delivery?.acknowledgedAt && <li>Acknowledged <time dateTime={delivery.acknowledgedAt}>{istTime(delivery.acknowledgedAt)} IST</time></li>}
           </ul>
-          {delivery?.status === 'failed' && <form method="post" action="/api/submissions/retry">
+          {['failed', 'pending'].includes(delivery?.status) && <form method="post" action="/api/submissions/retry">
             <input name="id" type="hidden" value={lead.id} /><button className="operator-button operator-outline" type="submit">Retry webhook</button>
           </form>}
         </section>

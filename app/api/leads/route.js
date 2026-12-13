@@ -1,8 +1,8 @@
 import { after } from 'next/server';
 import { getLeadRepository } from '../../../lib/server/leads/repository.js';
-import { getStore, StorageError } from '../../../lib/server/storage/store.js';
+import { StorageError } from '../../../lib/server/storage/store.js';
 import { getDelivery } from '../../../lib/server/webhook/delivery.js';
-import { clientRateKey, consumeRateLimit } from '../../../lib/server/storage/rate-limit.js';
+import { consumeRateLimit } from '../../../lib/server/storage/rate-limit.js';
 import { enquiry, leadId } from '../../../lib/server/validation/enquiry.js';
 import { readSmallJson, RequestBodyError, sameOrigin } from '../../../lib/server/validation/request.js';
 import { classSevenPath } from '../../../lib/seo/routes.js';
@@ -44,16 +44,15 @@ export async function POST(request) {
 
     const repository = getLeadRepository();
     if (!await repository.findByRequest(id.data)) {
-      const quota = await consumeRateLimit('intake', clientRateKey(request), { limit: 8, windowMs: 10 * 60_000 });
+      const quota = await consumeRateLimit('intake', 'all', { limit: 8, windowMs: 10 * 60_000 });
       if (!quota.allowed) return respond({ error: 'Too many enquiries. Please try again later.' }, 429, { 'Retry-After': String(quota.retryAfter) });
     }
     const stored = await repository.accept(id.data, { ...parsed.data, sourcePage: sourcePage(request) });
     if (stored.conflict) return respond({ error: 'This submission has already been used for a different enquiry.' }, 409);
 
-    after(async () => {
-      const events = await Promise.allSettled([getStore().kind === 'file' ? Promise.resolve() : repository.consolidated(), Promise.resolve().then(() => getDelivery().retry(stored.lead.id))]);
-      if (events[0].status === 'rejected') console.error('Enquiry archive synchronisation failed. Reconciliation is required.');
-      if (events[1].status === 'rejected') console.error('Enquiry delivery state unavailable. The worker will retry.');
+    if (stored.created) after(async () => {
+      try { await getDelivery().retry(stored.lead.id); }
+      catch { console.error('Enquiry saved. Check webhook status in the dashboard.'); }
     });
     return respond({ id: stored.lead.id }, stored.created ? 201 : 200);
   } catch (error) {

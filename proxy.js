@@ -3,15 +3,15 @@ import { previewLocked } from './lib/seo/site.js';
 import { getCookie } from './lib/server/auth/http.js';
 import { previewCookie, validPreviewSession } from './lib/server/auth/preview.js';
 
-export function proxy(request) {
+export async function proxy(request) {
   if (!previewLocked) return NextResponse.next();
   const path = request.nextUrl.pathname;
   const intake = path === '/api/enquiry' || path === '/api/leads';
-  // Operator and maintenance APIs already enforce their own session or worker credentials.
+  // Operator APIs enforce their own sessions.
   if (path.startsWith('/api/') && !intake) return NextResponse.next();
 
   const headers = { 'Cache-Control': 'private, no-store, max-age=0', 'X-Robots-Tag': 'noindex, nofollow, noarchive' };
-  if (validPreviewSession(getCookie(request.headers, previewCookie))) return NextResponse.next({ headers });
+  if (await validPreviewSession(getCookie(request.headers, previewCookie)).catch(() => false)) return NextResponse.next({ headers });
   if (intake) return NextResponse.json({ error: 'Preview access required.' }, { status: 401, headers });
 
   const destination = new URL('/coming-soon', request.url);

@@ -29,3 +29,5 @@ leads.json
 /.phase05-visual-audit.cjs
 *.log
 /public/fonts/satoshi-*.woff2
+
+credentials.json
