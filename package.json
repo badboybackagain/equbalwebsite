@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "leads:init": "node --conditions=react-server scripts/initializeLeads.js",
     "leads:check": "node --conditions=react-server scripts/checkLeads.js",
