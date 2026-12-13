@@ -1080,9 +1080,10 @@ body.concept-a{
 }
 
 /* Google Reviews */
-.brand-hero~.review-feature{
-  background:var(--sky-wash);
-  border-block:1px solid var(--rule);
+.concept-a .review-feature{
+  background:var(--academic-gradient);
+  color:var(--on-navy);
+  border-block:1px solid var(--navy-rule);
   display:grid;
   gap:1.85rem;
 }

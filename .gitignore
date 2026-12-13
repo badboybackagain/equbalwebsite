@@ -32,3 +32,6 @@ leads.json
 /public/fonts/satoshi-*.woff2
 
 credentials.json
+
+# Local operations guides
+/docs/*.md
