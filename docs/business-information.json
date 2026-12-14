@@ -13,7 +13,9 @@
   ],
   "boards": [
     "CBSE",
-    "ICSE"
+    "ICSE",
+    "ISC",
+    "Maharashtra State Board"
   ],
   "address": {
     "streetAddress": "Gate No. 1, opposite Forest County, EON Free Zone, Kharadi",
@@ -67,7 +69,9 @@
       "closes": "14:00",
       "note": "Extra classes are available; attendance is not assumed for every student."
     },
-    "gradeApplicability": "pending-confirmation"
+    "sundayGrades": "Classes 7–12"
   },
-  "iscCoverage": "pending-client-confirmation"
+  "iscCoverage": "Classes 11–12",
+  "enquiryResponseHours": 24,
+  "feeBasis": "class, board and course"
 }

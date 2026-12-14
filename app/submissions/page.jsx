@@ -1,3 +1,4 @@
+import { enquiryBoards } from '../../lib/enquiry-boards.js';
 import { Suspense } from 'react';
 import { cookies } from 'next/headers';
 import Image from 'next/image';
@@ -177,7 +178,7 @@ function FilterForm({ filters, sources }) {
         <option value="">All classes</option>{[7, 8, 9, 10, 11, 12].map(grade => <option key={grade} value={grade}>Class {grade}</option>)}
       </select></label>
       <label>Board<select name="board" defaultValue={filters.board}>
-        <option value="">All boards</option><option>CBSE</option><option>ICSE</option>
+        <option value="">All boards</option>{enquiryBoards.map(board => <option key={board}>{board}</option>)}
       </select></label>
       <label>Admission status<select name="admission" defaultValue={filters.admission}>
         <option value="">All statuses</option>{Object.entries(leadStatusLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}

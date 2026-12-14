@@ -29,7 +29,7 @@ export function Institute() {
         <strong>{business.established}</strong>
         <ul className="institute-facts" aria-label="Institute scope">
           <li>Classes 7–12</li>
-          <li>CBSE · ICSE</li>
+          <li>CBSE · ICSE / ISC · Maharashtra State Board</li>
           <li>Mathematics only</li>
         </ul>
       </div>

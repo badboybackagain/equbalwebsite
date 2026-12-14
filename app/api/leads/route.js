@@ -17,7 +17,7 @@ function respond(value, status, headers) {
 
 const fieldMessages = {
   parentName: 'Enter a parent or guardian name of 2–80 characters.', phone: 'Enter a valid 10-digit Indian mobile number.',
-  grade: 'Select a class from 7 to 12.', board: 'Select CBSE or ICSE.', message: 'Keep the message within 500 characters.',
+  grade: 'Select a class from 7 to 12.', board: 'Select a board available for this class.', message: 'Keep the message within 500 characters.',
   consent: 'Confirm that we may use your details to respond to this enquiry.',
 };
 

@@ -37,7 +37,7 @@ export function AdmissionsDialog() {
         <div>
           <p className="eyebrow">Admissions · Equbal Classes</p>
           <h2 id="admissions-dialog-title">Start a conversation.</h2>
-          <p className="admissions-dialog-intro">Ask about classes or fees.</p>
+          <p className="admissions-dialog-intro">Ask about courses or fees. We’ll reply within 24 hours.</p>
         </div>
       </div>
       <button className="admissions-dialog-close" type="button" onClick={close} aria-label="Close admissions form"><X size={20} aria-hidden="true" /></button>

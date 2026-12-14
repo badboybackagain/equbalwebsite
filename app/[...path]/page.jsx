@@ -8,7 +8,7 @@ import { ResultsPage } from '@/components/results/results-page.jsx';
 import { studentMediaEnabled } from '@/components/homepage/media-server.js';
 import { ClassSeven, ClassSevenHero } from '@/components/programmes/class-seven.jsx';
 import { GradeEnquiry, GradeProgramme } from '@/components/programmes/grade-programme.jsx';
-import { classSevenPath, programmePath, programmesPath, stagedPaths } from '@/lib/seo/routes.js';
+import { classSevenPath, programmePath, programmesPath, excludedMarketingPaths } from '@/lib/seo/routes.js';
 import { pages } from '@/lib/content/pages.js';
 import { business, canonical, indexable, pageMetadata } from '@/lib/seo/site.js';
 import { gradeProgrammes } from '@/lib/content/grade-programmes.js';
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }) {
   const route = `/${(await params).path.join('/')}`;
   const content = pages[route];
   if (!content) return {};
-  const metadata = pageMetadata(route, content.title, content.description);
-  return indexable && (stagedPaths.includes(route) || route === '/resources')
+  const metadata = pageMetadata(route, content.seoTitle ?? content.title, content.description);
+  return indexable && excludedMarketingPaths.has(route)
     ? { ...metadata, robots: { index: false, follow: true } } : metadata;
 }
 

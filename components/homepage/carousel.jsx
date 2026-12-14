@@ -18,7 +18,7 @@ export function Carousel({ chapters, children }) {
     const { signal } = controller;
     let active = -1;
     let target;
-    let touching = false;
+    let paused = false;
     let inView = false;
     let advanceTimer;
     let settleTimer;
@@ -66,13 +66,14 @@ export function Carousel({ chapters, children }) {
 
     function schedule() {
       clearTimeout(advanceTimer);
-      const interacting = region.matches(':focus-within') || (matchMedia('(hover: hover)').matches && region.matches(':hover'));
-      if (!touching && !interacting && inView && !document.hidden && !reduce.matches && !target) {
+      const hovering = matchMedia('(hover: hover)').matches && region.matches(':hover');
+      if (!paused && !hovering && inView && !document.hidden && !reduce.matches && !target) {
         advanceTimer = setTimeout(() => move(active + 1), 7200);
       }
     }
 
     function move(index, manual = false) {
+      if (manual) paused = true;
       clearTimeout(advanceTimer);
       clearTimeout(settleTimer);
       if (index < 0 && !leading.isConnected) {
@@ -102,28 +103,23 @@ export function Carousel({ chapters, children }) {
       schedule();
     }
 
-    function releasePointer() {
-      if (!touching) return;
-      touching = false;
-      schedule();
-    }
-
     viewport.addEventListener('scroll', () => {
       clearTimeout(advanceTimer);
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settle, 150);
     }, { signal, passive: true });
-    viewport.addEventListener('pointerdown', () => { touching = true; schedule(); }, { signal });
-    window.addEventListener('pointerup', releasePointer, { signal });
-    window.addEventListener('pointercancel', releasePointer, { signal });
+    function pause() {
+      paused = true;
+      clearTimeout(advanceTimer);
+    }
+    viewport.addEventListener('pointerdown', pause, { signal });
     viewport.addEventListener('keydown', (event) => {
       const index = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: last }[event.key];
       if (index === undefined) return;
       event.preventDefault();
       move(index, true);
     }, { signal });
-    region.addEventListener('focusin', schedule, { signal });
-    region.addEventListener('focusout', () => queueMicrotask(schedule), { signal });
+    region.addEventListener('focusin', pause, { signal });
     region.addEventListener('mouseenter', schedule, { signal });
     region.addEventListener('mouseleave', schedule, { signal });
     for (const [index, button] of buttons.entries()) button.addEventListener('click', () => move(index, true), { signal });

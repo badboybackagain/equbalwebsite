@@ -61,7 +61,7 @@ export function Footer() {
   return <footer className="review-footer contact-footer">
     <div className="footer-brand">
       {/* eslint-disable-next-line @next/next/no-img-element -- Authentic client crest; local responsive derivatives. */}
-      <img src="/images/brand/equbal-classes-crest-76.webp" srcSet="/images/brand/equbal-classes-crest-76.webp 76w, /images/brand/equbal-classes-crest-152.webp 152w" sizes="52px" width="52" height="52" alt="" />
+      <img src="/images/brand/equbal-classes-crest-76.webp" srcSet="/images/brand/equbal-classes-crest-76.webp 76w, /images/brand/equbal-classes-crest-152.webp 152w" sizes="60px" width="52" height="52" loading="lazy" decoding="async" alt="" />
       <div>
         <strong>{business.businessName}</strong>
         <span className="footer-tagline">Mathematics · Classes 7–12 · Kharadi, Pune</span>

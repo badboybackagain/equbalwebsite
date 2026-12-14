@@ -32,12 +32,12 @@
 body.concept-a{
   background:var(--white);
   color:var(--ink);
-  font-family:"Satoshi", Arial,sans-serif;
-  --body:"Satoshi", Arial,sans-serif;
-  --display:"Satoshi", Arial,sans-serif;
-  --mono:"Satoshi", Arial,sans-serif;
+  font-family:"Satoshi",Arial,sans-serif;
+  --body:"Satoshi",Arial,sans-serif;
+  --display:"Satoshi",Arial,sans-serif;
+  --mono:"Satoshi",Arial,sans-serif;
 }
-:where(.concept-a) :where(*, *::before, *::after){font-family:"Satoshi", Arial,sans-serif}
+:where(.concept-a) :where(*, *::before, *::after){font-family:"Satoshi",Arial,sans-serif}
 :where(.concept-a) :is(h1,h2,h3){
   color:var(--heading-ink);
   font-weight:500;
@@ -478,15 +478,15 @@ body.concept-a{
   font-variant-numeric:tabular-nums;
   transition:transform .24s var(--ease-lux),background-color .24s var(--ease-lux),border-color .24s var(--ease-lux);
 }
-.brand-grade-line a{
+.brand-grade-line a{text-decoration:none}
+.brand-grade-line a:first-child{
   background:var(--ice);
   color:var(--navy-deep);
-  text-decoration:none;
   border-color:var(--ice);
   font-weight:600;
   box-shadow:0 0 0 4px rgb(255 255 255 / 13%);
 }
-.brand-grade-line a:hover{background:var(--on-navy);transform:scale(1.08)}
+.brand-grade-line a:is(:hover,:focus-visible){background:var(--on-navy);color:var(--navy-deep);transform:scale(1.08)}
 
 .brand-media{position:relative}
 .brand-media::before{
@@ -546,7 +546,6 @@ body.concept-a{
 .brand-hero .banner-controls button:hover{background:rgb(255 255 255 / 12%)}
 .brand-hero .banner-dot::before{border-color:var(--ice);width:8px;height:8px}
 .brand-hero .banner-chapters [aria-current="true"]::before{background:var(--ice)}
-.brand-hero .banner-arrows button{border-color:rgb(255 255 255 / 22%)}
 .brand-hero :focus-visible{outline-color:var(--ice)}
 .brand-hero .banner-chapters button{min-width:32px}
 
@@ -1351,6 +1350,25 @@ body.concept-a{
   .concept-a .contact-footer .footer-links{gap:.65rem 1rem}
 }
 
+/* Keep short public pages flush with the bottom of tall screens. */
+body.concept-a:has(> .contact-footer) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body.concept-a:has(> .contact-footer) > main { flex: 1 0 auto; }
+
+/* Match the browser canvas below the footer on touch screens. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  html:has(body > .contact-footer) {
+    background-color: #080808;
+  }
+  .concept-a .contact-footer {
+    padding-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Admissions Dialog & Enquiry Form */
 .admissions-dialog{
   --enquiry-inset:clamp(.85rem,4vw,1.75rem);
@@ -1680,6 +1698,9 @@ body.concept-a{
   .educator-band{grid-template-columns:minmax(0,1fr);gap:2rem}
   .educator-band .educator-portrait{width:min(calc(100% - .75rem),21rem)}
 }
+@media(max-width:1024px){
+  .desktop-primary-nav .primary-link-icon{display:none}
+}
 @media(max-width:920px){
   .site-head{padding:.55rem clamp(.65rem,2vw,1.25rem)}
   .site-head-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:.55rem;padding:.43rem .55rem}
@@ -1723,7 +1744,4 @@ body.concept-a{
   .motion-ready .brand-hero .hero-emphasis::after,
   .motion-ready .brand-hero :is(.brand-hero-label,.brand-hero-deck,.review-actions,.brand-grade-line),
   .motion-ready .class-seven-hero :is(.class-hero-deck,.button){animation:none}
-}
-@media(max-width:1024px){
-  .desktop-primary-nav .primary-link-icon{display:none}
 }

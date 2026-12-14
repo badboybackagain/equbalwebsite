@@ -52,11 +52,11 @@ function readingMinutes(article) {
 }
 
 function inlineCopy(text) {
-  return String(text || '').split(/(\*\*.*?\*\*)/g).filter(Boolean).map((part, index) => (
-    part.startsWith('**') && part.endsWith('**')
-      ? <strong key={index}>{part.slice(2, -2)}</strong>
-      : part
-  ));
+  return String(text || '').split(/(\*\*.*?\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    const link = part.match(/^\[([^\]]+)\]\((\/(?!\/)[a-z0-9/-]+|tel:\+\d+)\)$/);
+    return link ? <Link key={index} href={link[2]} className="underline underline-offset-4">{link[1]}</Link> : part;
+  });
 }
 
 function ArticleBlock({ block }) {
@@ -77,7 +77,10 @@ function ArticleBlock({ block }) {
       <table className="journal-example">
         <caption>{block.caption}</caption>
         <thead><tr>{block.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-        <tbody>{block.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => <td key={block.headers[index]}>{cell}</td>)}</tr>)}</tbody>
+        <tbody>{block.rows.map(([label, ...cells]) => <tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map((cell, index) => <td key={block.headers[index + 1]}>{cell}</td>)}
+        </tr>)}</tbody>
       </table>
     </div>
   );
@@ -126,7 +129,9 @@ export default async function Article({ params }) {
     mainEntityOfPage: canonical(`/journal/${slug}`),
     datePublished: article.publishedAt,
     dateModified: article.modifiedAt || article.publishedAt,
-    author: { '@type': 'Person', name: article.author },
+    author: { '@type': 'EducationalOrganization', name: business.businessName, '@id': canonical('/#school') },
+    articleSection: article.category,
+    inLanguage: 'en-IN',
     publisher: { '@type': 'EducationalOrganization', name: business.businessName, '@id': canonical('/#school') },
     ...(article.image ? { image: canonical(article.image) } : {}),
   };
@@ -145,10 +150,8 @@ export default async function Article({ params }) {
     <ReadingProgress />
     <main id="main" className="journal-body page-pad">
       <article className="journal-article" data-journal-article>
-        {article.publishedAt && article.author && article.reviewedAt && <>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replaceAll('<', '\\u003c') }} />
-        </>}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replaceAll('<', '\\u003c') }} />
         <nav className="journal-article-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/journal">The Equbal Journal</Link><span aria-hidden="true">/</span><span aria-current="page">{article.category}</span>
         </nav>
@@ -163,6 +166,7 @@ export default async function Article({ params }) {
               {article.publishedAt && article.author && <><span>{article.author}{article.reviewer && ` · Reviewed by ${article.reviewer}`}</span><span aria-hidden="true">·</span><time dateTime={article.publishedAt}>{new Intl.DateTimeFormat('en-IN', { dateStyle: 'long' }).format(new Date(article.publishedAt))}</time><span aria-hidden="true">·</span></>}
               <span>{minutes} min read</span>
             </p>
+            <p className="journal-article-meta"><strong>{business.businessName}</strong><span>Educational Journal</span></p>
           </div>
           <ArticleArtwork visual={article.visual} title={article.title} compact />
         </header>
@@ -217,7 +221,7 @@ export default async function Article({ params }) {
 
             <aside className="journal-article-cta">
               <h2>{inlineCopy(article.ctaTitle)}</h2><p>{inlineCopy(article.ctaText)}</p>
-              <Link className="button" href={article.programme}>{article.ctaLabel} <span aria-hidden="true">↗</span></Link>
+              <Link className="button" href={article.programme} data-open-admissions={article.enquiryGrade ? true : undefined} data-ask-grade={article.enquiryGrade}>{article.ctaLabel} <span aria-hidden="true">↗</span></Link>
             </aside>
 
             {related.length > 0 && <nav className="journal-related" aria-label="Related reading">

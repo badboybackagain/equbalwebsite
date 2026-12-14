@@ -248,11 +248,26 @@
 .journal-insight>p:last-child{margin:0;line-height:1.6}
 .journal-insight-notice{border-inline-start-color:#555}
 .journal-table-scroll{overflow-x:auto}
+.journal-reading-column{min-width:0}
+.journal-prose-section :is(ol,ul){padding-inline-start:1.35rem;line-height:1.65}
+.journal-prose-section ol{list-style:decimal}
+.journal-prose-section ul{list-style:disc}
+.journal-prose-section li+li{margin-top:.5rem}
 .journal-example{width:100%;min-width:520px;border-collapse:collapse;background:var(--white);text-align:start}
 .journal-example caption{padding:.75rem 0;color:var(--muted);text-align:start;font-size:.82rem}
 .journal-example :is(th,td){padding:.8rem;border-top:1px solid var(--rule);text-align:start;vertical-align:top;line-height:1.45}
 .journal-example th{font-size:.78rem;font-weight:500}
 .journal-example td{font-size:.9rem}
+.journal-article-hero:is([data-visual="planning"],[data-visual="fractions"],[data-visual="travel"]){background:#f0f0ed;color:#17191b}
+@media(max-width:740px){
+  .journal-example{display:block;min-width:0}
+  .journal-example :is(thead,tbody,caption){display:block}
+  .journal-example tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journal-example thead th:first-child{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .journal-example tbody th{grid-column:1/-1;background:var(--paper)}
+  .journal-example :is(th,td){padding:.6rem .4rem;overflow-wrap:anywhere}
+  .journal-example td+td,.journal-example thead th:last-child{border-inline-start:1px solid var(--rule)}
+}
 .journal-ramp-explorer{display:grid;gap:1rem}
 .journal-ramp-explorer svg{width:100%;max-height:260px;color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .journal-ramp-explorer svg circle{fill:var(--ink);stroke:none}

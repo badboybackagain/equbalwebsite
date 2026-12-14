@@ -1,3 +1,45 @@
+/* Skip distant sections during the first mobile layout. Restore normal layout
+   on hydration, and leave direct fragment visits and no-script pages alone. */
+@media screen and (max-width: 760px) and (scripting: enabled) {
+  html:not(.js-on, :has(:target)) .brand-hero ~ section:not(.academic-strip, .institute-intro) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 50rem;
+  }
+}
+
+.academic-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-block: clamp(1.5rem, 2.6vw, 2.75rem);
+  background: #fff;
+  color: #131313;
+  border-block: 1px solid #dedede;
+}
+.academic-strip > div {
+  display: grid;
+  align-content: start;
+  gap: .38rem;
+  padding-inline: clamp(.9rem, 2vw, 2.25rem);
+}
+.academic-strip > div + div { border-inline-start: 1px solid #d5d5d5; }
+.academic-strip > div:first-child { padding-inline-start: 0; }
+.academic-strip > div:last-child { padding-inline-end: 0; }
+.academic-strip strong {
+  font-size: clamp(1.15rem, 2.05vw, 2rem);
+  line-height: 1.16;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+.academic-strip span { font-size: clamp(.8rem, 1.08vw, 1rem); line-height: 1.4; color: #595959; text-wrap: balance; }
+@media (max-width: 740px) {
+  .academic-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: .4rem; }
+  .academic-strip > div { padding-block: 1rem; gap: .25rem; }
+  .academic-strip > div:nth-child(odd) { padding-inline: 0 .65rem; border-inline-start: 0; }
+  .academic-strip > div:nth-child(even) { padding-inline: .75rem 0; }
+  .academic-strip > div:nth-child(n+3) { border-block-start: 1px solid #d5d5d5; }
+  .academic-strip strong { font-size: clamp(.98rem, 4.6vw, 1.4rem); }
+  .academic-strip span { font-size: clamp(.75rem, 3.25vw, .9rem); }
+}
 .review-feature :is(.review-header h2, .review-author) { color: var(--on-navy); }
 .review-feature .review-header h2 { font-weight: 500; letter-spacing: -.045em; }
 .review-feature .review-author { font-weight: 500; }

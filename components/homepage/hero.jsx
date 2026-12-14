@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Carousel } from './carousel.jsx';
 import { privateMedia } from './media.js';
-import { classSevenPath, programmesPath } from '@/lib/seo/routes.js';
+import { programmePath, programmesPath } from '@/lib/seo/routes.js';
 
 const chapters = [
   { key: 'curiosity', label: 'The classroom', caption: 'Mathematics in the Kharadi classroom', stem: 'classroom-wide', widths: [384, 640, 768, 1280], height: 960, alt: 'Students working in notebooks at Equbal Classes' },
@@ -31,8 +31,9 @@ export function Hero({ showStudentMedia }) {
         </div>
         <div className="brand-grade-line">
           <span>Mathematics programmes · Classes 7–12</span>
-          <div><Link href={classSevenPath} aria-label="Explore Class 7 maths tuition">7</Link>
-            {[8, 9, 10, 11, 12].map(grade => <span key={grade}>{grade}</span>)}</div>
+          <div>{[7, 8, 9, 10, 11, 12].map(grade => (
+            <Link key={grade} href={programmePath(grade)} prefetch={false} aria-label={`Explore Class ${grade} maths tuition`}>{grade}</Link>
+          ))}</div>
         </div>
       </div>
       <div className="brand-media" data-image-reveal>

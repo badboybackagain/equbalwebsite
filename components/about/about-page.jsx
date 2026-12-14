@@ -13,12 +13,12 @@ const stages = [
 ];
 
 export function AboutPage({ content, breadcrumb, showStudentMedia }) {
-  const { classes, boards, teacher, academicSupport, address } = business;
+  const { classes, teacher, academicSupport, address } = business;
   const facts = [
     [`${classes[0]}–${classes.at(-1)}`, 'Classes taught'],
     [`${teacher.teachingExperienceYears} years`, 'Teaching experience'],
     [`Up to ${academicSupport.maximumBatchSize}`, 'Students per batch'],
-    [boards.join(' / '), 'Boards at the institute'],
+    [String(business.established), 'Established in Kharadi'],
   ];
 
   return (
@@ -55,7 +55,7 @@ export function AboutPage({ content, breadcrumb, showStudentMedia }) {
         <div className="about-shell">
           <div className="about-pathway-head">
             <h2 id="about-pathway-heading">Find your class.</h2>
-            <p>Browse the topics and learning priorities for each grade.</p>
+            <p>Classes 7–10 cover CBSE, ICSE and Maharashtra State Board. Classes 11–12 cover CBSE, ISC and Maharashtra HSC.</p>
           </div>
           <div className="about-stages">
             {stages.map(({ grades, title, description }) => (

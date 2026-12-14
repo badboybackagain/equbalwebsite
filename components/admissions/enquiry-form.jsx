@@ -1,10 +1,15 @@
 'use client';
 
+import { boardsForGrade } from '../../lib/enquiry-boards.js';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { useHydrated } from '../layout/use-hydrated.js';
 
 const grades = [7, 8, 9, 10, 11, 12];
+function boardLabel(name) {
+  return name.startsWith('Maharashtra ') ? 'Maharashtra Board' : name;
+}
+
 const fieldLabels = { parentName: 'Parent or guardian name', phone: 'Mobile number', grade: 'Class', board: 'Board', message: 'Message', consent: 'Enquiry consent' };
 
 function validate(values) {
@@ -13,7 +18,7 @@ function validate(values) {
   if (values.parentName.length < 2 || values.parentName.length > 80 || /[\p{Cc}\p{Cf}]/u.test(values.parentName)) errors.parentName = 'Enter a parent or guardian name of 2–80 characters.';
   if (!/^(?:(?:\+?91)|0)?[6-9]\d{9}$/.test(mobile)) errors.phone = 'Enter a valid Indian mobile number.';
   if (!grades.includes(values.grade)) errors.grade = 'Select a class.';
-  if (!['CBSE', 'ICSE'].includes(values.board)) errors.board = 'Select a board.';
+  if (!boardsForGrade(values.grade).includes(values.board)) errors.board = 'Select a board.';
   if (!values.consent) errors.consent = 'Confirm that we may use your details to respond to this enquiry.';
   return errors;
 }
@@ -21,6 +26,7 @@ function validate(values) {
 export function EnquiryForm({ initialGrade }) {
   const id = useId();
   const hydrated = useHydrated();
+  const [board, setBoard] = useState('');
   const [grade, setGrade] = useState(grades.includes(Number(initialGrade)) ? String(initialGrade) : '');
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
@@ -30,10 +36,15 @@ export function EnquiryForm({ initialGrade }) {
   const previousRequest = useRef(null);
   const pending = useRef(false);
 
+  function changeGrade(value) {
+    setGrade(value);
+    setBoard(current => boardsForGrade(Number(value)).find(name => boardLabel(name) === boardLabel(current)) ?? '');
+  }
+
   useEffect(() => {
     function updateGrade(event) {
       const asked = event.target.closest?.('[data-ask-grade]');
-      if (asked && grades.includes(Number(asked.dataset.askGrade))) setGrade(asked.dataset.askGrade);
+      if (asked && grades.includes(Number(asked.dataset.askGrade))) changeGrade(asked.dataset.askGrade);
     }
     document.addEventListener('click', updateGrade);
     return () => document.removeEventListener('click', updateGrade);
@@ -51,7 +62,7 @@ export function EnquiryForm({ initialGrade }) {
     const form = new FormData(event.currentTarget);
     const values = {
       parentName: form.get('parentName').trim(), phone: form.get('phone').trim(),
-      grade: Number(form.get('grade')), board: form.get('board'), message: form.get('message').trim(),
+      grade: Number(form.get('grade')), board: form.get('board') ?? '', message: form.get('message').trim(),
       consent: form.get('consent') === 'on', website: form.get('website'),
     };
     const fields = validate(values);
@@ -92,7 +103,7 @@ export function EnquiryForm({ initialGrade }) {
     <div ref={summary} className="enquiry-feedback" role="status" tabIndex={-1}>
       <span className="enquiry-complete-icon" aria-hidden="true"><Check size={22} /></span>
       <h3>Enquiry received.</h3>
-      <p>Thank you. Keep this reference for your records.</p>
+      <p>Thank you for your enquiry. Our team will get back to you within 24 hours to discuss the appropriate mathematics course.</p>
       <p className="enquiry-reference">{confirmation}</p>
     </div>
   </div>;
@@ -110,12 +121,12 @@ export function EnquiryForm({ initialGrade }) {
           <div className="enquiry-field enquiry-contact-field"><label htmlFor={`${id}-phone`}>Mobile number</label><input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" required maxLength={28} />{errorFor('phone')}</div>
           <div className="enquiry-field">
             <label htmlFor={`${id}-grade`}>Class</label>
-            <div className="enquiry-select"><select {...field('grade')} value={grade} onChange={event => setGrade(event.target.value)} required><option value="">Select</option>{grades.map(value => <option key={value} value={value}>Class {value}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></div>
+            <div className="enquiry-select"><select {...field('grade')} value={grade} onChange={event => changeGrade(event.target.value)} required><option value="">Select</option>{grades.map(value => <option key={value} value={value}>Class {value}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></div>
             {errorFor('grade')}
           </div>
           <div className="enquiry-field">
             <label htmlFor={`${id}-board`}>Board</label>
-            <div className="enquiry-select"><select {...field('board')} required defaultValue=""><option value="">Select</option><option>CBSE</option><option>ICSE</option></select><ChevronDown size={17} aria-hidden="true" /></div>
+            <div className="enquiry-select"><select {...field('board')} value={board} onChange={event => setBoard(event.target.value)} disabled={!grade} required><option value="">{grade ? 'Select' : 'Select class first'}</option>{boardsForGrade(Number(grade)).map(name => <option key={name} value={name}>{boardLabel(name)}</option>)}</select><ChevronDown size={17} aria-hidden="true" /></div>
             {errorFor('board')}
           </div>
           <div className="enquiry-field enquiry-wide"><label htmlFor={`${id}-message`}>Message <span>(optional)</span></label><textarea {...field('message')} maxLength={500} rows={3} />{errorFor('message')}</div>

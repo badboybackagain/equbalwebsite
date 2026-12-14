@@ -81,7 +81,7 @@ function Approaches() {
     <div className="programme-section-title">
       <p className="eyebrow">How Equbal Classes helps</p>
       <h2 id="approach-heading">Support that builds on each step.</h2>
-      <p>Class 7 develops understanding, clear working and the judgement to apply mathematics in new situations. Batches have a maximum of 20 students; ask which institute assessments currently apply to this grade.</p>
+      <p>Class 7 develops understanding, clear working and the judgement to apply mathematics in new situations. Weekly and chapter-wise tests give students a chance to revisit these skills.</p>
       <div className="approach-diagram" aria-hidden="true"><span /><span /><span /><span /><span /></div>
     </div>
     <ol className="approach-path">{classSeven.map(({ id, label, approach, value }) => <li key={id} id={'approach-' + id}>
@@ -95,7 +95,7 @@ export function ClassSeven() {
     <Curriculum />
     <Challenges />
     <Approaches />
-    <ProgrammeInstitute />
+    <ProgrammeInstitute grade={7} />
     <section className="programme-section class-seven-faq page-pad" aria-labelledby="class-faq-heading" data-reveal>
       <div className="programme-section-title"><h2 id="class-faq-heading">Questions from parents.</h2></div>
       <div>{classSevenFaq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>

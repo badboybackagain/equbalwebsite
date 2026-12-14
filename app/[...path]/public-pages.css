@@ -191,3 +191,30 @@
 @media (max-width: 350px) {
   .contact-area-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Phones requesting the desktop site have a wide but very tall viewport. */
+@media (min-width: 760px) and (max-aspect-ratio: 2/3) {
+  .public-page:has(> .public-masthead[data-programmes]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .public-masthead[data-programmes] + .public-body {
+    flex: 1 0 auto;
+    grid-template-rows: auto 1fr auto;
+    gap: 3rem;
+    padding-block: 3rem;
+  }
+  .public-body > section[aria-labelledby="choose-grade"] {
+    place-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .programme-directory {
+    flex: 1 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+  }
+  .programme-directory a { align-content: center; padding: 1.5rem 2rem; font-size: 1.125rem; }
+  .programme-directory strong { font-size: 1.5rem; }
+}

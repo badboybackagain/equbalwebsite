@@ -52,7 +52,7 @@ export function ContactPage({ content, breadcrumb }) {
             <div><dt>{regularBatchHours.days}</dt><dd>{formatHours(regularBatchHours)}</dd></div>
             <div><dt>Sunday extra classes</dt><dd>{formatHours(sundayExtraClasses)}</dd></div>
           </dl>
-          <p>Ask about the batch schedule for your child’s grade.</p>
+          <p>Sunday support is open to Classes 7–12. Contact us for your child’s batch timings.</p>
         </div>
         <div className="contact-nearby">
           <h3>Directions from nearby areas</h3>
@@ -72,7 +72,7 @@ export function ContactPage({ content, breadcrumb }) {
     <section className="contact-admissions page-pad" aria-labelledby="contact-admissions-heading">
       <div>
         <h2 id="contact-admissions-heading">Ask about a maths class</h2>
-        <p>Share your child’s grade and board to ask about the right programme, batch timings or current availability.</p>
+        <p>Tell us your child’s class and board to discuss course fees or batch availability. We’ll reply within 24 hours.</p>
       </div>
       <div className="contact-actions">
         {content.links.map(([label, href], index) => <Link className={index === 0 ? 'button vector-button' : 'vector-link'} key={href} href={href}>{label} <span aria-hidden="true">↗</span></Link>)}

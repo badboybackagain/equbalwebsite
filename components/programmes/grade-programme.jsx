@@ -35,7 +35,7 @@ export function GradeProgramme({ grade, programme, links }) {
         </li>)}
       </ol>
     </section>
-    <ProgrammeInstitute />
+    <ProgrammeInstitute grade={grade} />
     <section className="programme-section class-seven-faq page-pad" data-reveal>
       <div className="programme-section-title"><h2>Questions from parents.</h2>
         {programme.resource && <Link className="vector-link" href={programme.resource[1]}>{programme.resource[0]} <span aria-hidden="true">↗</span></Link>}
@@ -48,7 +48,7 @@ export function GradeProgramme({ grade, programme, links }) {
     </section>
     <section className="programme-section class-seven-enquiry page-pad" data-reveal>
       <div><p className="eyebrow">Class {grade} admissions</p><h2>Discuss your child’s programme.</h2></div>
-      <div><p>Tell us the board, course and topics you’d like help with. We’ll discuss current availability, batch fit and which assessments apply.</p><div className="review-actions"><GradeEnquiry grade={grade} /></div></div>
+      <div><p>Tell us your child’s board and course to discuss fees and batch availability. We’ll respond within 24 hours.</p><div className="review-actions"><GradeEnquiry grade={grade} /></div></div>
     </section>
     <nav className="public-related page-pad" aria-label="Related pages">
       {links.map(([label, href]) => <Link key={href} href={href}>{label} <span aria-hidden="true">↗</span></Link>)}

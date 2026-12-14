@@ -358,7 +358,7 @@ h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
 }
 .banner-credit span { width: 9px; height: 9px; border-block: 1px solid currentColor; transform: rotate(-45deg); }
 
-.banner-footer, .banner-controls, .banner-chapters, .banner-arrows, .banner-fallback {
+.banner-footer, .banner-controls, .banner-chapters, .banner-fallback {
   display: flex;
   align-items: center;
 }
@@ -374,7 +374,7 @@ h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
   font-weight: 650;
 }
 .banner-controls button:hover { background: var(--paper); }
-.banner-arrows button, .banner-toggle, .banner-dot { display: grid; place-items: center; }
+.banner-dot { display: grid; place-items: center; }
 .banner-dot { min-width: 44px; min-height: 44px; }
 .banner-dot::before {
   content: "";
@@ -384,11 +384,11 @@ h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
   border-radius: 50%;
 }
 .banner-chapters [aria-current="true"]::before { background: var(--accent); border-color: var(--accent); }
-.banner-arrows button { border-color: var(--rule); }
-.banner-arrows button + button { border-left: 0; }
-.banner-controls svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.banner-toggle:not([data-paused="true"]) .banner-play-icon,
-.banner-toggle[data-paused="true"] .banner-pause-icon { display: none; }
+
+
+
+
+
 
 .banner-instrument {
   display: grid;
@@ -437,7 +437,7 @@ h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
   .banner-footer, .banner-instrument { display: grid; grid-template-columns: minmax(0, 1fr); }
   .banner-footer { justify-items: start; gap: 9px; }
   .banner-controls { width: 100%; flex-wrap: wrap; justify-content: space-between; }
-  .banner-arrows button { min-width: 44px; }
+
 }
 
 .study-entry {

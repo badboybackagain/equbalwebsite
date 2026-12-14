@@ -56,7 +56,7 @@ export function Blog04({ articles, categories }) {
           <p className="eyebrow">The reading room</p>
           <h2>Find a useful next question.</h2>
         </div>
-        <p>Browse parent guides, study plans and mathematical ideas. Each article has a different job to do.</p>
+        <p>Find a guide to choosing a class, planning revision or helping your child with maths at home.</p>
       </div>
 
       <div className="journal-collection-tabs" role="group" aria-label="Choose an article collection">

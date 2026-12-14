@@ -29,7 +29,7 @@ export function AdmissionsPage({ content, breadcrumb, grade }) {
           <section id={admissionsFormId} className="admissions-form-card" aria-labelledby="admissions-form-heading" tabIndex={-1}>
             <div className="admissions-form-heading">
               <h2 id="admissions-form-heading">Send an enquiry</h2>
-              <p>Tell us the class and board. We’ll follow up about batch availability, timings and fees.</p>
+              <p>Fees depend on the class, board and course. Send your details for the applicable fees. We’ll respond within {business.enquiryResponseHours} hours.</p>
             </div>
             <EnquiryForm initialGrade={initialGrade} />
           </section>
@@ -38,10 +38,10 @@ export function AdmissionsPage({ content, breadcrumb, grade }) {
             <section className="admissions-hours" aria-labelledby="admissions-hours-heading">
               <h2 id="admissions-hours-heading"><Clock3 size={18} aria-hidden="true" /> Class hours</h2>
               <dl>
-                <div><dt>Monday–Saturday<small>Regular batches</small></dt><dd>{classHours(regularBatchHours)}</dd></div>
-                <div><dt>Sunday<small>Extra classes</small></dt><dd>{classHours(sundayExtraClasses)}</dd></div>
+                <div><dt>Monday–Saturday<small>Operating hours</small></dt><dd>{classHours(regularBatchHours)}</dd></div>
+                <div><dt>Sunday<small>Extra classes · all grades</small></dt><dd>{classHours(sundayExtraClasses)}</dd></div>
               </dl>
-              <p>Ask which times apply to your child’s batch.</p>
+              <p>Individual batch timings are available on enquiry.</p>
             </section>
 
             <section className="admissions-contact" aria-labelledby="admissions-contact-heading">
