@@ -1,5 +1,5 @@
 {
-  "name": "eqbal-classes",
+  "name": "equbal-maths",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -7,32 +7,29 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "node scripts/prepare-fonts.js && next dev",
-    "build": "node scripts/prepare-fonts.js && next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
-    "leads:init": "node --conditions=react-server scripts/initializeLeads.js",
-    "leads:check": "node --conditions=react-server scripts/checkLeads.js",
-    "lint": "eslint ."
+    "lint": "eslint",
+    "leads:check": "node --conditions=react-server scripts/checkLeads.js"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "@iconify/react": "^6.0.5",
-    "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "lucide-react": "^1.89.0",
-    "motion": "15.0.2",
+    "lucide-react": "^1.92.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
-    "shadcn": "^4.24.1",
-    "tw-animate-css": "^1.4.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "4.3.5",
-    "eslint": "9.39.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
     "eslint-config-next": "16.5.1",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }

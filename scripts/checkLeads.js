@@ -1,4 +1,4 @@
-import { getStore, StorageError } from '../lib/server/storage/store.js';
+import { getStore, StorageError } from '../src/lib/server/storage/store.js';
 
 const messages = {
   configuration: 'Set LEADS_FILE_PATH to an absolute private file path for the intended environment.',

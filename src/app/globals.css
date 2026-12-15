@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --bg-canvas: #fffefa;
+  --bg-stone: #f7f3ec;
+  --bg-ash: #eee8df;
+  --ink-black: #201d1b;
+  --ink-charcoal: #39322e;
+  --ink-muted: #625b55;
+  --border-hairline: #e4dcd1;
+  --border-strong: #332d28;
+  --accent-strong: #8b421f;
+  --accent-pale: #faecdf;
+  --accent-on-dark: #f2b887;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-stone: var(--bg-stone);
+  --color-ash: var(--bg-ash);
+  --color-ink: var(--ink-black);
+  --color-charcoal: var(--ink-charcoal);
+  --color-muted: var(--ink-muted);
+  --color-hairline: var(--border-hairline);
+  --color-strong: var(--border-strong);
+  --color-accent: var(--accent-strong);
+  --color-accent-soft: var(--accent-pale);
+  --color-accent-light: var(--accent-on-dark);
+  --color-card: var(--bg-canvas);
+  --color-card-foreground: var(--ink-black);
+  --color-foreground: var(--ink-black);
+  --font-sans: "Satoshi", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+.site-chrome {
+  display: contents;
+}
+
+html:has(.admission-dialog[open]) {
+  overflow: hidden;
+}
+
+.admission-dialog::backdrop {
+  background: rgb(32 29 27 / 0.62);
+  backdrop-filter: blur(5px);
+}
+
+.admission-form :is(input:not([type="checkbox"]), select, textarea) {
+  border-radius: 0.75rem;
+}
+
+.admission-form button[type="submit"] {
+  min-height: 3rem;
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admission-dialog[open] {
+    animation: admission-enter 220ms ease-out;
+  }
+
+  @keyframes admission-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body:has(.operator) .site-chrome {
+  display: none;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural graph-paper ruling */
+.bg-math-grid {
+  background-image:
+    radial-gradient(ellipse at 82% 16%, #f4e4d6 0%, transparent 60%),
+    linear-gradient(to right, rgb(139 66 31 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(139 66 31 / 0.08) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+}
+
+.comparison-beam {
+  background: conic-gradient(from 90deg, transparent 75%, var(--accent-on-dark) 98%, transparent);
+}
+
+@keyframes comparison-beam-rotation {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comparison-beam {
+    animation: comparison-beam-rotation 4s linear;
+  }
+}
+
+/* Progressive scroll reveal: visible by default for SSR & above-the-fold, animates smoothly for below-the-fold */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-ready {
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero staggered entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: heroFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroFadeUp 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+/* Subtle floating mathematical notation */
+@keyframes floatSymbolSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.math-float {
+  animation: floatSymbolSlow 8s ease-in-out infinite;
+}
+
+.math-float-delayed {
+  animation: floatSymbolSlow 10s ease-in-out 2s infinite;
+}
+
+/* Story card refined hover depth & hairline accent */
+.story-card {
+  position: relative;
+  transition:
+    border-color 280ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 320ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -18px rgba(15, 16, 20, 0.25);
+}
+
+.story-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--ink-black);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Continuous smooth right-to-left reviews marquee */
+@keyframes reviewsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 7%,
+    black 93%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: reviewsMarquee 42s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-pending,
+  .reveal-ready,
+  .reveal-visible,
+  .hero-enter,
+  .hero-enter-delay,
+  .math-float,
+  .math-float-delayed,
+  .story-card,
+  .story-card:hover,
+  .story-card::after,
+  .marquee-track {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-black);
+  outline-offset: 2px;
+}

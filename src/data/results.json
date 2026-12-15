@@ -1,0 +1,528 @@
+{
+  "years": [
+    {
+      "year": "2025-26",
+      "label": "Academic Year 2025 to 2026",
+      "examTitle": "Class 10 Board Results (CBSE)",
+      "boards": [
+        "CBSE"
+      ],
+      "posterImage": "/images/posters/results-2025-26-cbse.webp",
+      "posterAlt": "Equbal Classes Academic Year 2025-26 CBSE Class 10 Board Results Poster",
+      "highestPercent": "98.4%",
+      "ninetyPlusCount": 18,
+      "totalListedCount": 18,
+      "scoreNote": "The percentages are overall CBSE Class 10 board scores. School names appear as printed on the poster.",
+      "students": [
+        {
+          "name": "Swaraj",
+          "portraitImage": "/images/achievers/2025-26-swaraj.webp",
+          "portraitCrop": { "position": "47% 30%", "zoom": 1.16 },
+          "overallPercent": "98.4%",
+          "overallNumeric": 98.4,
+          "school": "Sanskriti",
+          "board": "CBSE"
+        },
+        {
+          "name": "Atharv Arora",
+          "portraitImage": "/images/achievers/2025-26-atharv-arora.jpg",
+          "portraitCrop": { "position": "56% 52%", "zoom": 1.19 },
+          "overallPercent": "96%",
+          "overallNumeric": 96.0,
+          "school": "Amanora",
+          "board": "CBSE"
+        },
+        {
+          "name": "Saisha",
+          "portraitImage": "/images/achievers/2025-26-saisha.jpg",
+          "portraitCrop": { "position": "52% 45%", "zoom": 1.1 },
+          "overallPercent": "95.4%",
+          "overallNumeric": 95.4,
+          "school": "Sanskriti",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aryan",
+          "overallPercent": "95.2%",
+          "overallNumeric": 95.2,
+          "school": "Sri Chaitanya",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aparna J",
+          "overallPercent": "95%",
+          "overallNumeric": 95.0,
+          "school": "Kothari",
+          "board": "CBSE"
+        },
+        {
+          "name": "Arush Ghayal",
+          "overallPercent": "95%",
+          "overallNumeric": 95.0,
+          "school": "Poddar",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aditya S",
+          "overallPercent": "94.4%",
+          "overallNumeric": 94.4,
+          "school": "Lexicon",
+          "board": "CBSE"
+        },
+        {
+          "name": "Darshana",
+          "overallPercent": "94.2%",
+          "overallNumeric": 94.2,
+          "school": "Kothari",
+          "board": "CBSE"
+        },
+        {
+          "name": "Kashish",
+          "overallPercent": "94.2%",
+          "overallNumeric": 94.2,
+          "school": "Vibgyor",
+          "board": "CBSE"
+        },
+        {
+          "name": "Dhruv Mathur",
+          "overallPercent": "94%",
+          "overallNumeric": 94.0,
+          "school": "Euro",
+          "board": "CBSE"
+        },
+        {
+          "name": "Agrima Saxena",
+          "overallPercent": "93%",
+          "overallNumeric": 93.0,
+          "school": "Amanora",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aarush Jain",
+          "overallPercent": "93%",
+          "overallNumeric": 93.0,
+          "school": "Euro",
+          "board": "CBSE"
+        },
+        {
+          "name": "Bidyashri",
+          "overallPercent": "92.4%",
+          "overallNumeric": 92.4,
+          "school": "DPS",
+          "board": "CBSE"
+        },
+        {
+          "name": "Ria Biltheria",
+          "overallPercent": "92%",
+          "overallNumeric": 92.0,
+          "school": "Dhole Patil",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aditya N",
+          "overallPercent": "91.4%",
+          "overallNumeric": 91.4,
+          "school": "Sanskriti",
+          "board": "CBSE"
+        },
+        {
+          "name": "Ojaswi Saxena",
+          "overallPercent": "91%",
+          "overallNumeric": 91.0,
+          "school": "Amanora",
+          "board": "CBSE"
+        },
+        {
+          "name": "Ira Mane",
+          "overallPercent": "91%",
+          "overallNumeric": 91.0,
+          "school": "Dhole Patil",
+          "board": "CBSE"
+        },
+        {
+          "name": "Aaniya M",
+          "overallPercent": "90%",
+          "overallNumeric": 90.0,
+          "school": "Kalyani",
+          "board": "CBSE"
+        }
+      ]
+    },
+    {
+      "year": "2024-25",
+      "label": "Academic Year 2024 to 2025",
+      "examTitle": "Class 10 Board Results (CBSE & ICSE)",
+      "boards": [
+        "CBSE",
+        "ICSE"
+      ],
+      "posterImage": "/images/posters/results-2024-25.webp",
+      "posterAlt": "Equbal Classes Academic Year 2024-25 CBSE and ICSE Class 10 Results Poster",
+      "highestPercent": "98.5%",
+      "ninetyPlusCount": 20,
+      "totalListedCount": 23,
+      "scoreNote": "The poster lists Class 10 results for CBSE and ICSE together. Twenty students scored 90% or higher, and the highest score was 98.5%. The poster does not identify each student's board or school.",
+      "students": [
+        {
+          "name": "Sachit Shankaran",
+          "portraitImage": "/images/achievers/2024-25-sachit-shankaran.webp",
+          "portraitCrop": { "position": "50% 19%", "zoom": 1.08 },
+          "overallPercent": "98.5%",
+          "overallNumeric": 98.5,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Bhumooka Singh",
+          "portraitImage": "/images/achievers/2024-25-bhumooka-singh.jpg",
+          "portraitCrop": { "position": "76% 24%", "zoom": 1.16 },
+          "overallPercent": "97.2%",
+          "overallNumeric": 97.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Shaurya Suryawanshi",
+          "portraitImage": "/images/achievers/2024-25-shaurya-suryawanshi.jpg",
+          "portraitCrop": { "position": "50% 46%", "zoom": 1.34 },
+          "overallPercent": "96.00%",
+          "overallNumeric": 96.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Prachet Joshi",
+          "overallPercent": "95.83%",
+          "overallNumeric": 95.83,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Hans Panchal",
+          "overallPercent": "95.70%",
+          "overallNumeric": 95.7,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Bhaavya Nawani",
+          "overallPercent": "95.6%",
+          "overallNumeric": 95.6,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aadhya Kanchan",
+          "overallPercent": "95.00%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Divyanka Pandey",
+          "overallPercent": "95.00%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Mihikaa Diwakar",
+          "overallPercent": "95.00%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Nilay Aherkar",
+          "overallPercent": "95.00%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Sourish Dubey",
+          "overallPercent": "95.00%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Sur. Avyukt kumar",
+          "overallPercent": "94.20%",
+          "overallNumeric": 94.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aarush K. Shrivastava",
+          "overallPercent": "94.00%",
+          "overallNumeric": 94.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Shraddha Zawar",
+          "overallPercent": "93.40%",
+          "overallNumeric": 93.4,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Jeetmanyu Nawale",
+          "overallPercent": "93.20%",
+          "overallNumeric": 93.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Soham Salunke",
+          "overallPercent": "92.70%",
+          "overallNumeric": 92.7,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Manas P. Singh",
+          "overallPercent": "91.80%",
+          "overallNumeric": 91.8,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Joy M. Rawal",
+          "overallPercent": "91.40%",
+          "overallNumeric": 91.4,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aditri Jindal",
+          "overallPercent": "91.00%",
+          "overallNumeric": 91.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Charu Mehta",
+          "overallPercent": "90.00%",
+          "overallNumeric": 90.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Kaustubh",
+          "overallPercent": "89.00%",
+          "overallNumeric": 89.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Saara K.",
+          "overallPercent": "88.20%",
+          "overallNumeric": 88.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Abish K.",
+          "overallPercent": "88.00%",
+          "overallNumeric": 88.0,
+          "board": "CBSE / ICSE"
+        }
+      ]
+    },
+    {
+      "year": "2023-24",
+      "label": "Academic Year 2023 to 2024",
+      "examTitle": "Class 10 Board Results (CBSE & ICSE)",
+      "boards": [
+        "CBSE",
+        "ICSE"
+      ],
+      "posterImage": "/images/posters/results-2022-24.webp",
+      "posterAlt": "Equbal Classes Academic Year 2023-24 and 2022-23 CBSE and ICSE Class 10 Results Poster",
+      "highestPercent": "96.2%",
+      "highestMaths": "100%",
+      "ninetyPlusCount": 13,
+      "totalListedCount": 13,
+      "scoreNote": "The poster lists Mathematics marks separately from overall board scores. Aarav Sharma scored 100% in Mathematics, and four students scored 98%.",
+      "students": [
+        {
+          "name": "Shreya Mohun",
+          "portraitImage": "/images/achievers/2023-24-shreya-mohun.jpg",
+          "portraitCrop": { "position": "55% 35%", "zoom": 1.33 },
+          "overallPercent": "96.2%",
+          "overallNumeric": 96.2,
+          "mathsPercent": "92%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Tanushree R. Khiani",
+          "portraitImage": "/images/achievers/2023-24-tanushree-r-khiani.jpg",
+          "portraitCrop": { "position": "53% 0%", "zoom": 1.1 },
+          "overallPercent": "96%",
+          "overallNumeric": 96.0,
+          "mathsPercent": "98%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Adhya Misra",
+          "portraitImage": "/images/achievers/2023-24-adhya-misra.avif",
+          "portraitCrop": { "position": "74% 2%", "zoom": 1.43 },
+          "overallPercent": "96%",
+          "overallNumeric": 96.0,
+          "subjectNote": "Reported S score 97%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Kush Agarwal",
+          "overallPercent": "95.8%",
+          "overallNumeric": 95.8,
+          "mathsPercent": "98%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Prakshali Jain",
+          "overallPercent": "95%",
+          "overallNumeric": 95.0,
+          "mathsPercent": "97%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Jiya Singh",
+          "overallPercent": "94.2%",
+          "overallNumeric": 94.2,
+          "mathsPercent": "94%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Kavya Chauhan",
+          "overallPercent": "94%",
+          "overallNumeric": 94.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Ashita Agrwal",
+          "overallPercent": "94%",
+          "overallNumeric": 94.0,
+          "mathsPercent": "98%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aahna Shaikh",
+          "overallPercent": "94%",
+          "overallNumeric": 94.0,
+          "mathsPercent": "98%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Akshat P. Singh",
+          "overallPercent": "93.2%",
+          "overallNumeric": 93.2,
+          "mathsPercent": "95%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aarav Sharma",
+          "overallPercent": "93%",
+          "overallNumeric": 93.0,
+          "mathsPercent": "100%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Ansum Sanal",
+          "overallPercent": "92%",
+          "overallNumeric": 92.0,
+          "mathsPercent": "91%",
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Kashvi Saxena",
+          "overallPercent": "90%",
+          "overallNumeric": 90.0,
+          "mathsPercent": "95%",
+          "board": "CBSE / ICSE"
+        }
+      ]
+    },
+    {
+      "year": "2022-23",
+      "label": "Academic Year 2022 to 2023",
+      "examTitle": "Class 10 Board Results (CBSE & ICSE)",
+      "boards": [
+        "CBSE",
+        "ICSE"
+      ],
+      "posterImage": "/images/posters/results-2022-24.webp",
+      "posterAlt": "Equbal Classes Academic Year 2022-23 CBSE and ICSE Class 10 Results Poster",
+      "highestPercent": "97.6%",
+      "ninetyPlusCount": 13,
+      "totalListedCount": 13,
+      "scoreNote": "The percentages are overall Class 10 board scores from the original poster.",
+      "students": [
+        {
+          "name": "Livia Susheel",
+          "portraitImage": "/images/achievers/2022-23-livia-susheel.jpg",
+          "portraitCrop": { "position": "72% 27%", "zoom": 1.16 },
+          "overallPercent": "97.6%",
+          "overallNumeric": 97.6,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Hemakshi Parasai",
+          "portraitImage": "/images/achievers/2022-23-hemakshi-parasai.avif",
+          "portraitCrop": { "position": "78% 23%", "zoom": 1.22 },
+          "overallPercent": "97.2%",
+          "overallNumeric": 97.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Adyasa Das",
+          "portraitImage": "/images/achievers/2022-23-adyasa-das.avif",
+          "portraitCrop": { "position": "46% 27%", "zoom": 1.11 },
+          "overallPercent": "97%",
+          "overallNumeric": 97.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Samprati Raizada",
+          "overallPercent": "97%",
+          "overallNumeric": 97.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Shubham Parikh",
+          "overallPercent": "96.2%",
+          "overallNumeric": 96.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Faaz Khan",
+          "overallPercent": "96%",
+          "overallNumeric": 96.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Riya Doshi",
+          "overallPercent": "95%",
+          "overallNumeric": 95.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Raghav Mhathur",
+          "overallPercent": "94.6%",
+          "overallNumeric": 94.6,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Avni Baldwa",
+          "overallPercent": "94%",
+          "overallNumeric": 94.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Shrushti Shelke",
+          "overallPercent": "93%",
+          "overallNumeric": 93.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Kavish Dalal",
+          "overallPercent": "93%",
+          "overallNumeric": 93.0,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Aditya Sharama",
+          "overallPercent": "91.2%",
+          "overallNumeric": 91.2,
+          "board": "CBSE / ICSE"
+        },
+        {
+          "name": "Arnav Patil",
+          "overallPercent": "90%",
+          "overallNumeric": 90.0,
+          "board": "CBSE / ICSE"
+        }
+      ]
+    }
+  ]
+}
