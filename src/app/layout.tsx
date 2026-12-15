@@ -7,6 +7,7 @@ import { FloatingActions } from "@/components/FloatingActions";
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
 import { indexable } from "@/config/publication.js";
 import { AdmissionDialogProvider } from "@/components/AdmissionDialog";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const jetbrains = JetBrains_Mono({
@@ -78,14 +79,16 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        <AdmissionDialogProvider>
-          <div className="site-chrome"><Header /></div>
-          <main className="flex-1">{children}</main>
-          <div className="site-chrome">
-            <Footer />
-            <FloatingActions />
-          </div>
-        </AdmissionDialogProvider>
+        <MotionProvider>
+          <AdmissionDialogProvider>
+            <div className="site-chrome"><Header /></div>
+            <main className="flex-1">{children}</main>
+            <div className="site-chrome">
+              <Footer />
+              <FloatingActions />
+            </div>
+          </AdmissionDialogProvider>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -4,6 +4,7 @@ import { AdmissionLink } from "@/components/AdmissionDialog";
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type KeyboardEvent } from "react";
+import { NumberTicker } from "@/components/shadcn-space/number-ticker/number-ticker-01";
 import resultsData from "@/data/results.json";
 
 interface StudentAchiever {
@@ -203,7 +204,7 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
           {topThree.map((student, idx) => (
             <article
               key={`${activeYear.year}-top-${student.name}`}
-              className="flex flex-col justify-between rounded-2xl border border-hairline bg-canvas p-4 shadow-xs lg:p-6"
+              className="story-card flex flex-col justify-between rounded-2xl border border-hairline bg-canvas p-4 shadow-xs lg:p-6"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -215,7 +216,14 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
                   </span>
                 </div>
                 <p className="mt-4 text-4xl font-semibold tracking-tight text-ink">
-                  {student.overallPercent}
+                  <NumberTicker
+                    key={`${activeYear.year}-num-${student.name}`}
+                    end={student.overallNumeric}
+                    start={Math.max(80, Math.floor(student.overallNumeric - 12))}
+                    decimals={student.overallPercent.includes(".") ? (student.overallPercent.split(".")[1]?.replace("%", "").length ?? 1) : 0}
+                    duration={1.1}
+                    suffix="%"
+                  />
                 </p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
                   Overall Class 10 Board Score

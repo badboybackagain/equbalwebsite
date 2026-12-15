@@ -62,7 +62,7 @@ function StarRow({ count }: { count: number }) {
 
 function ReviewCard({ review }: { review: GoogleReview }) {
   return (
-    <article className="mx-2.5 flex w-[300px] shrink-0 flex-col justify-between rounded-xl border border-white/15 bg-[#14161B] p-6 sm:w-[370px]">
+    <article className="mx-2.5 flex w-[300px] shrink-0 flex-col justify-between rounded-xl border border-white/15 bg-[#181C24] p-6 sm:w-[370px]">
       <div>
         <h3 className="text-base font-semibold text-white">{review.name}</h3>
         <div className="mt-2">
@@ -80,12 +80,12 @@ export function ReviewsMarquee() {
   return (
     <section
       id="reviews"
-      className="border-b border-white/10 bg-[#0D0E12] py-16 text-white sm:py-20"
+      className="border-b border-white/10 bg-[#12151C] py-16 text-white sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-white/60">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-light">
               Parent &amp; Student Reviews · 4.8 ★
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">

@@ -8,10 +8,14 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { NeighbourhoodMap } from "@/components/NeighbourhoodMap";
+import { MathBackdrop, MathDivider } from "@/components/MathBackdrop";
 import { ResultsShowcase } from "@/components/ResultsShowcase";
 import { Reveal } from "@/components/Reveal";
 import { ReviewsMarquee } from "@/components/ReviewsMarquee";
+import { EditorialHeading } from "@/components/EditorialHeading";
+import { TextDecoder } from "@/components/shadcn-space/animated-text/animated-text-09";
 import ComparisonCard from "@/components/shadcn-space/card/card-21";
+import { NumberTicker } from "@/components/shadcn-space/number-ticker/number-ticker-01";
 import { SITE_CONFIG, getPhoneHref } from "@/config/site";
 import { HOME_FAQS } from "@/data/curriculum";
 import {
@@ -81,6 +85,24 @@ const COMPARISON_ROWS = [
   },
 ];
 
+const HERO_PHOTOS = [
+  {
+    src: "/images/classroom/classroom-focused-study.webp",
+    alt: "Students solving Mathematics exercises in Equbal Classes classroom in Kharadi, Pune",
+    caption: "Focused Batch Practice",
+  },
+  {
+    src: "/images/classroom/story-concept-teaching.webp",
+    alt: "Equbal Sir guiding students on core Mathematics concepts in Kharadi",
+    caption: "Concept-First Teaching",
+  },
+  {
+    src: "/images/classroom/story-weekly-testing.webp",
+    alt: "Students writing weekly Mathematics assessments at Equbal Classes",
+    caption: "Weekly Written Tests",
+  },
+] as const;
+
 const PROGRAMME_STAGES = [
   {
     stage: "Stage 01 · Classes 7 & 8",
@@ -123,6 +145,7 @@ export default function HomePage() {
 
       {/* SECTION 1: HERO + IMMEDIATE CREDIBILITY STRIP (FIRST TWO VIEWPORTS) */}
       <section className="relative overflow-hidden border-b border-hairline bg-math-grid">
+        <MathBackdrop />
         <span
           aria-hidden="true"
           className="math-float pointer-events-none absolute top-14 right-10 hidden select-none font-mono text-7xl text-ink/[0.04] lg:block"
@@ -137,7 +160,7 @@ export default function HomePage() {
         </span>
 
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 pb-8 sm:px-6 md:pt-16 md:pb-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pt-20">
-          <div className="hero-enter lg:col-span-6">
+          <div className="hero-enter min-w-0 lg:col-span-6">
             <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-accent/20 bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent">
               <span>Kharadi, Pune</span>
               <span aria-hidden="true" className="text-muted">
@@ -150,9 +173,19 @@ export default function HomePage() {
               <span>Classes 7 to 12</span>
             </div>
 
-            <h1 className="mt-5 text-[clamp(2.35rem,5.25vw,3.9rem)] leading-[1.03] font-bold tracking-[-0.045em] text-ink">
-              Maths Tuition in Kharadi. Built for Understanding, Not Memorising.
-            </h1>
+            <EditorialHeading
+              as="h1"
+              immediate
+              underlineLast
+              className="mt-5 text-[clamp(2.25rem,4.9vw,3.75rem)] leading-[1.06] font-bold tracking-[-0.04em] text-ink"
+              lines={[
+                { text: "Maths Tuition in Kharadi." },
+                {
+                  text: "Built for Understanding, Not Memorising.",
+                  accent: true,
+                },
+              ]}
+            />
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal sm:text-lg">
               Specialised Mathematics tuition for{" "}
@@ -188,18 +221,42 @@ export default function HomePage() {
           </div>
 
           {/* Asymmetrical Layered Authentic Classroom Composition */}
-          <div className="hero-enter-delay lg:col-span-6">
+          <div className="hero-enter-delay min-w-0 lg:col-span-6">
             <div className="relative mx-auto max-w-xl sm:pb-10 lg:pb-12">
-              <div className="rounded-3xl border border-hairline bg-canvas p-2 shadow-[0_24px_55px_-30px_rgba(48,34,22,0.4)]">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone">
-                  <Image
-                    src="/images/classroom/classroom-focused-study.webp"
-                    alt="Students solving Mathematics exercises in Equbal Classes classroom in Kharadi, Pune"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="object-cover"
-                  />
+              <div className="rounded-3xl border border-hairline bg-canvas p-2 shadow-[0_24px_55px_-30px_rgba(18,21,28,0.36)]">
+                <div
+                  className="hero-reel relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone"
+                  aria-label="Equbal Classes Kharadi classroom gallery"
+                >
+                  <div className="hero-reel-track h-full">
+                    {[0, 1].map((dup) => (
+                      <div
+                        key={dup}
+                        aria-hidden={dup === 1 || undefined}
+                        className="flex h-full shrink-0 gap-2.5 pr-2.5"
+                      >
+                        {HERO_PHOTOS.map((photo) => (
+                          <figure
+                            key={`${dup}-${photo.src}`}
+                            className="relative h-full w-[260px] shrink-0 overflow-hidden rounded-xl bg-stone sm:w-[440px]"
+                          >
+                            <Image
+                              src={photo.src}
+                              alt={dup === 0 ? photo.alt : ""}
+                              fill
+                              priority={dup === 0}
+                              loading="eager"
+                              sizes="(max-width: 640px) 260px, 440px"
+                              className="object-cover"
+                            />
+                            <figcaption className="absolute top-2.5 left-2.5 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-canvas backdrop-blur-xs">
+                              {photo.caption}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -236,7 +293,7 @@ export default function HomePage() {
                 Experience
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                15 Years of Teaching
+                <NumberTicker end={15} start={5} duration={1.1} suffix=" Years" /> of Teaching
               </p>
               <p className="text-xs text-muted">
                 Established 2015 · Maths Specialist
@@ -247,7 +304,7 @@ export default function HomePage() {
                 Batch Limit
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                Max 20 Students
+                Max <NumberTicker end={20} start={8} duration={1.1} /> Students
               </p>
               <p className="text-xs text-muted">
                 Classes 7 to 12 · CBSE, ICSE/ISC, State
@@ -280,7 +337,7 @@ export default function HomePage() {
                 Reported Results
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                98.5% / 98.4% Top
+                <NumberTicker end={98.5} start={85} decimals={1} duration={1.3} suffix="%" /> / 98.4% Top
               </p>
               <p className="text-xs text-muted">
                 20 (2024 to 2025) &amp; 18 (2025 to 2026) scored 90%+
@@ -315,11 +372,25 @@ export default function HomePage() {
 
           <Reveal className="lg:col-span-7" delayMs={80}>
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              Meet Your Mathematics Mentor
+              <TextDecoder
+                text="Meet Your Mathematics Mentor"
+                glyphs="∑∫π√Δθλ∞∂≈"
+                inkColor="var(--ink-muted)"
+                accentColor="var(--accent-strong)"
+                scrambleColor="var(--accent-strong)"
+              />
             </p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-              Personal Guidance From Equbal Sir. Built Over 15 Years of Focused Teaching.
-            </h2>
+            <EditorialHeading
+              as="h2"
+              className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl"
+              lines={[
+                { text: "Personal Guidance From Equbal Sir." },
+                {
+                  text: "Built Over 15 Years of Focused Teaching.",
+                  accent: true,
+                },
+              ]}
+            />
             <p className="mt-4 text-base leading-relaxed text-charcoal">
               Established in 2015 in Kharadi, Equbal Classes was built around one
               belief: when Mathematics is taught clearly in a smaller room,
@@ -389,6 +460,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 2B: PHOTO STORY — PERSONAL GUIDANCE. PROVEN RESULTS. */}
+      <MathDivider symbol="π" />
       <section className="border-b border-hairline bg-stone py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -397,9 +469,15 @@ export default function HomePage() {
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
                   Inside the Classroom · Kharadi, Pune
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                  Personal Guidance. Proven Results.
-                </h2>
+                <EditorialHeading
+                  as="h2"
+                  underlineLast
+                  className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+                  lines={[
+                    { text: "Personal Guidance." },
+                    { text: "Proven Results.", accent: true },
+                  ]}
+                />
                 <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
                   A closer look at how small batches, calm mentorship, weekly
                   written testing, and Sunday extra classes turn daily effort
@@ -442,7 +520,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
             {PARENT_BENEFITS.map((item, idx) => (
               <Reveal key={item.feature} delayMs={idx * 40}>
-                <div className="flex h-full flex-col justify-between bg-canvas p-6">
+                <div className="story-card flex h-full flex-col justify-between bg-canvas p-6">
                   <div>
                     <span className="font-mono text-xs text-muted">
                       {String(idx + 1).padStart(2, "0")}
@@ -543,11 +621,26 @@ export default function HomePage() {
           <Reveal>
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
-                Classroom Model Comparison
+                <TextDecoder
+                  text="Classroom Model Comparison"
+                  glyphs="∑∫π√Δθλ∞∂≈"
+                  inkColor="var(--accent-strong)"
+                  accentColor="var(--accent-strong)"
+                  scrambleColor="var(--ink-black)"
+                />
               </p>
-              <h2 id="classroom-comparison" className="mt-3 text-3xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                What Makes a Classroom Focused on Mathematics Different?
-              </h2>
+              <EditorialHeading
+                as="h2"
+                id="classroom-comparison"
+                className="mt-3 text-3xl leading-tight font-bold tracking-tight text-ink sm:text-5xl"
+                lines={[
+                  { text: "What Makes a Classroom" },
+                  {
+                    text: "Focused on Mathematics Different?",
+                    accent: true,
+                  },
+                ]}
+              />
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
                 An objective look at how a specialist Mathematics classroom
                 differs from coaching that covers several subjects.
@@ -572,6 +665,7 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 5: ACADEMIC RESULTS — HIGH PRIORITY */}
+      <MathDivider symbol="∫" />
       <section
         id="results"
         className="border-b border-hairline bg-stone py-16 sm:py-20"
@@ -581,11 +675,26 @@ export default function HomePage() {
             <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                  Follow the Evidence · 2022 to 2026
+                  <TextDecoder
+                    text="Follow the Evidence · 2022 to 2026"
+                    glyphs="∑∫π√Δθλ∞∂≈"
+                    inkColor="var(--ink-muted)"
+                    accentColor="var(--accent-strong)"
+                    scrambleColor="var(--accent-strong)"
+                  />
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                  Results That Speak for Themselves.
-                </h2>
+                <EditorialHeading
+                  as="h2"
+                  underlineLast
+                  className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+                  lines={[
+                    { text: "Results That" },
+                    {
+                      text: "Speak for Themselves.",
+                      accent: true,
+                    },
+                  ]}
+                />
               </div>
               <p className="max-w-md text-sm text-muted">
                 Four consecutive years of proven Class 10 CBSE &amp; ICSE board

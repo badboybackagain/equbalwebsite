@@ -94,4 +94,4 @@ Captured locally via headless Microsoft Edge (`1440×900` desktop and `390×844`
 
 ## Private storage and enquiries
 
-EqubalMaths uses its own private JSON store, admin sessions and n8n delivery settings. All enquiry forms use the shared honeypot and class-specific board options. The server reads the admin verifier from the private credential file beside the lead store. The website opens directly with noindex enabled.
+EqubalMaths uses its own private JSON store, admin sessions and n8n delivery settings. All enquiry forms use the shared honeypot and class-specific board options. The admin verifier lives in server-only code. The website opens directly with noindex enabled.
