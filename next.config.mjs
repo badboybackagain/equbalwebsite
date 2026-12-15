@@ -6,6 +6,8 @@ const nextConfig = {
   partialPrefetching: true,
   trailingSlash: true,
   images: {
+    // The image optimizer does not forward the preview session to image requests.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
