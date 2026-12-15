@@ -65,7 +65,6 @@ const EVIDENCE_REASONS = [
 
 export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full" }) {
   const [yearIndex, setYearIndex] = useState(0);
-  const [boardFilter, setBoardFilter] = useState<string>("ALL");
   const id = useId();
   const selectorId = `${id}-years`;
   const panelId = `${id}-results`;
@@ -76,7 +75,6 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
   function selectYear(index: number) {
     if (index === yearIndex) return;
     setYearIndex(index);
-    setBoardFilter("ALL");
   }
 
   function navigateYears(event: KeyboardEvent<HTMLDivElement>) {
@@ -103,16 +101,11 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
     event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   }
 
-  const filteredStudents = activeYear.students.filter((s) => {
-    if (boardFilter === "ALL") return true;
-    return s.board.includes(boardFilter);
-  });
-
-  const topThree = filteredStudents.slice(0, 3);
+  const topThree = activeYear.students.slice(0, 3);
   const restStudents =
     mode === "preview"
-      ? filteredStudents.slice(3, 15)
-      : filteredStudents.slice(3);
+      ? activeYear.students.slice(3, 15)
+      : activeYear.students.slice(3);
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -156,32 +149,12 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
       </div>
 
       <div id={panelId} role="tabpanel" aria-labelledby={`${id}-tab-${yearIndex}`} tabIndex={0} className="space-y-5 rounded-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          {activeYear.boards.length > 1 && (
-            <div role="group" aria-label="Filter results by board" className="flex items-center gap-1 rounded-xl border border-hairline bg-canvas p-1">
-              {["ALL", ...activeYear.boards].map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  aria-pressed={boardFilter === b}
-                  onClick={() => setBoardFilter(b)}
-                  className={`min-h-10 cursor-pointer rounded-lg px-3 text-xs font-semibold transition-colors ${
-                    boardFilter === b
-                      ? "bg-ink text-canvas"
-                      : "text-muted hover:text-ink"
-                  }`}
-                >
-                  {b === "ALL" ? "All Boards" : b}
-                </button>
-              ))}
-            </div>
-          )}
-
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
           <a
             href={activeYear.posterImage}
             target="_blank"
             rel="noopener"
-            className="ml-auto inline-flex min-h-11 items-center rounded-xl border border-hairline bg-canvas px-3 text-xs font-semibold text-ink transition-colors hover:border-ink"
+            className="inline-flex min-h-11 items-center rounded-xl border border-hairline bg-canvas px-3 text-xs font-semibold text-ink transition-colors hover:border-ink"
           >
             View original {formatAcademicYear(activeYear.year)} poster
             <span className="sr-only"> (opens in a new tab)</span>
@@ -195,7 +168,7 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
             <p className="mt-1">{activeYear.scoreNote}</p>
           </div>
           <span className="shrink-0 font-mono text-[11px] text-muted">
-            {filteredStudents.length} listed achievers
+            {activeYear.students.length} listed achievers
           </span>
         </div>
 
