@@ -318,47 +318,47 @@ function ResultsContext() {
     <div className="space-y-5">
       {/* Primary Evidence Metric Flex */}
       <div className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
-        <div className="bg-ink p-6 text-canvas">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-canvas/70">
+        <div className="flex flex-col bg-ink p-6 text-canvas">
+          <p className="min-h-[2.25rem] font-mono text-[11px] leading-snug uppercase tracking-wider text-canvas/70">
             Four Years of Results
           </p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
+          <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
             64
           </p>
-          <p className="mt-1.5 text-xs text-canvas/80">
+          <p className="mt-2 text-xs text-canvas/80">
             Listed 90%+ Class 10 Board achievers across 2022 to 2026
           </p>
         </div>
-        <div className="bg-canvas p-6">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+        <div className="flex flex-col bg-canvas p-6">
+          <p className="min-h-[2.25rem] font-mono text-[11px] leading-snug uppercase tracking-wider text-muted">
             2024 to 2025 Highest (CBSE / ICSE)
           </p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums text-ink sm:text-5xl">
             98.5%
           </p>
-          <p className="mt-1.5 text-xs text-muted">
+          <p className="mt-2 text-xs text-muted">
             20 listed students scored 90% and above
           </p>
         </div>
-        <div className="bg-canvas p-6">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+        <div className="flex flex-col bg-canvas p-6">
+          <p className="min-h-[2.25rem] font-mono text-[11px] leading-snug uppercase tracking-wider text-muted">
             2025 to 2026 Highest (CBSE)
           </p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums text-ink sm:text-5xl">
             98.4%
           </p>
-          <p className="mt-1.5 text-xs text-muted">
+          <p className="mt-2 text-xs text-muted">
             18 listed CBSE students scored 90% and above
           </p>
         </div>
-        <div className="bg-canvas p-6">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
+        <div className="flex flex-col bg-canvas p-6">
+          <p className="min-h-[2.25rem] font-mono text-[11px] leading-snug uppercase tracking-wider text-muted">
             2023 to 2024 Individual Maths Peak
           </p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <p className="mt-2 text-4xl font-semibold tracking-tight tabular-nums text-ink sm:text-5xl">
             100%
           </p>
-          <p className="mt-1.5 text-xs text-muted">
+          <p className="mt-2 text-xs text-muted">
             Plus four students scoring 98% in Mathematics
           </p>
         </div>

@@ -44,12 +44,11 @@ export function createWebhookDelivery(store, repository, config) {
 
   async function postLead(lead) {
     const endpoint = webhookUrl(config);
-    if (!endpoint || !config.secret?.trim()) return { failure: 'configuration' };
+    if (!endpoint) return { failure: 'configuration' };
     try {
       const response = await fetcher(endpoint, {
         method: 'POST', redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(attemptTimeout),
-        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': lead.id,
-          Authorization: `Bearer ${config.secret}` },
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': lead.id },
         body: JSON.stringify({ id: lead.id, parentName: lead.parentName, phone: lead.phone,
           grade: lead.grade, board: lead.board, message: lead.message, createdAt: lead.createdAt, source: lead.source }),
       });
@@ -98,7 +97,7 @@ export function createWebhookDelivery(store, repository, config) {
 export function getDelivery() {
   const store = getStore();
   return createWebhookDelivery(store, createLeadRepository(store), {
-    url: process.env.N8N_WEBHOOK_URL, secret: process.env.N8N_WEBHOOK_SECRET, local: store.local,
+    url: process.env.N8N_WEBHOOK_URL, local: store.local,
   });
 }
 export function retryDelivery(id, options) { return getDelivery().retry(id, options); }
