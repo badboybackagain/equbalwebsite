@@ -1,7 +1,7 @@
-import type { NextConfig } from "next";
 import { indexable } from "./src/config/publication.js";
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   trailingSlash: true,
@@ -24,14 +24,6 @@ const nextConfig: NextConfig = {
       { source: "/submissions/:path*", headers: privateHeaders },
       { source: "/api/:path*", headers: privateHeaders },
     ];
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
