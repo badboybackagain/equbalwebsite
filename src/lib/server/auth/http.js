@@ -24,7 +24,7 @@ export function isTrustedOrigin(request, development = process.env.NODE_ENV === 
   if (!origin || request.headers.get('sec-fetch-site') === 'cross-site') return false;
   if (!development) return origin === siteOrigin;
   const target = new URL(request.url);
-  return ['localhost', '127.0.0.1'].some(host => {
+  return ['localhost', '127.0.0.1', '[::1]'].some(host => {
     target.hostname = host;
     return origin === target.origin;
   });

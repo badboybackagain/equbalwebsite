@@ -10,7 +10,13 @@ export async function proxy(request) {
   }
 
   const headers = privateHeaders();
-  if (path === '/coming-soon' || await hasPreviewSession(request).catch(() => false)) {
+  if (path === '/coming-soon') {
+    // A native form POST needs its same-origin Origin header for the sign-in check.
+    headers.set('Referrer-Policy', 'same-origin');
+    return NextResponse.next({ headers });
+  }
+
+  if (await hasPreviewSession(request).catch(() => false)) {
     return NextResponse.next({ headers });
   }
 
