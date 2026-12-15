@@ -1,17 +1,14 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/config/site";
-import { indexable } from "@/config/publication.js";
+import { siteOrigin } from "@/config/publication.js";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!indexable) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/submissions/", "/api/"],
-      },
-    ],
-    sitemap: absoluteUrl("/sitemap.xml"),
+    // Allow crawlers to read the site's noindex directives on public pages.
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/submissions/", "/api/"],
+    },
+    sitemap: new URL("/sitemap.xml", siteOrigin).href,
   };
 }
