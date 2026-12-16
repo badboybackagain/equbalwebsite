@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "About Equbal Classes | 15 Years of Teaching Mathematics in Kharadi, Pune",
   description:
-    "Established in 2015, Equbal Classes brings 15 years of dedicated Mathematics teaching in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE/ISC, and Maharashtra Board.",
+    "Established in 2015, Equbal Classes brings 15 years of dedicated Mathematics teaching in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC, and HSC.",
   alternates: {
     canonical: absoluteUrl("/about/"),
   },

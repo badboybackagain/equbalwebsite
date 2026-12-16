@@ -83,7 +83,7 @@ const PROGRAMME_STAGES = [
     stage: "Stage 02 · Classes 9 & 10",
     title: "Strengthening Problem Solving & Board Preparation",
     description:
-      "Mastering deductive Geometry proofs, Trigonometry, Quadratics, and time management for CBSE, ICSE, and SSC board papers.",
+      "Mastering deductive Geometry proofs, Trigonometry, Quadratics, and time management for CBSE and ICSE board papers.",
     links: [
       { label: "Class 9 Maths Tuition", href: "/class-9-maths-tuition/" },
       { label: "Class 10 Board Maths", href: "/class-10-maths-tuition/" },
@@ -126,16 +126,12 @@ export default function HomePage() {
 
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 pb-8 sm:px-6 md:pt-16 md:pb-10 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pt-20">
           <div className="hero-enter min-w-0 lg:col-span-6">
-            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-accent/20 bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent">
-              <span>Kharadi, Pune</span>
-              <span aria-hidden="true" className="text-muted">
+            <div className="inline-flex max-w-full flex-col gap-0.5 rounded-xl border border-accent/20 bg-accent-soft px-3.5 py-2 text-xs font-semibold text-accent sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5 sm:rounded-full sm:py-1.5">
+              <span>Kharadi, Pune · Est. 2015</span>
+              <span aria-hidden="true" className="hidden text-accent/50 sm:inline">
                 ·
               </span>
-              <span>Est. 2015 · 15 years of teaching experience</span>
-              <span aria-hidden="true" className="text-muted">
-                ·
-              </span>
-              <span>Classes 7 to 12</span>
+              <span>15 years of teaching · Classes 7 to 12</span>
             </div>
 
             <EditorialHeading
@@ -157,9 +153,9 @@ export default function HomePage() {
               <strong className="font-semibold text-ink">
                 Classes 7 to 12
               </strong>{" "}
-              across CBSE, ICSE / ISC, and Maharashtra State Board, with focused
-              batches of up to 20 students, weekly tests, and Sunday extra classes
-              opposite Forest County, Gate No. 1, Kharadi.
+              across CBSE, ICSE, and HSC, with focused batches of up to 20
+              students, weekly tests, and Free Sunday extra classes opposite
+              Forest County, Gate No. 1, Kharadi.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -272,7 +268,7 @@ export default function HomePage() {
                 Max 20 Students
               </p>
               <p className="text-xs text-muted">
-                Classes 7 to 12 · CBSE, ICSE/ISC, State
+                Classes 7 to 12 · CBSE, ICSE / ISC, HSC
               </p>
             </div>
             <div className="px-4 py-4 sm:px-5">
@@ -294,7 +290,7 @@ export default function HomePage() {
                 Monday to Saturday 4 to 9 PM
               </p>
               <p className="text-xs text-muted">
-                Sunday Extra Classes: 10 AM to 2 PM
+                Free Sunday Extra Classes: 10 AM to 2 PM
               </p>
             </div>
             <div className="px-4 py-4 sm:px-5">
@@ -361,7 +357,7 @@ export default function HomePage() {
               belief: when Mathematics is taught clearly in a smaller room,
               students stop fearing chapters and start thinking logically.
               Equbal Sir teaches Classes 7 to 12 across CBSE, ICSE / ISC,
-              and Maharashtra State Board, personally checking written steps,
+              and HSC, personally checking written steps,
               tracking weekly tests, and guiding Sunday doubt sessions.
             </p>
 
@@ -496,7 +492,7 @@ export default function HomePage() {
               </div>
               <p className="border-t border-hairline px-2 py-2.5 text-xs text-muted">
                 15 years of dedicated Mathematics mentorship across CBSE,
-                ICSE/ISC, and Maharashtra State Board batches.
+                ICSE/ISC, and HSC batches.
               </p>
             </div>
           </Reveal>
@@ -645,12 +641,6 @@ export default function HomePage() {
                   className="rounded-full border border-hairline bg-canvas px-3 py-2 text-ink hover:border-accent/40 hover:text-accent"
                 >
                   ICSE / ISC
-                </Link>
-                <Link
-                  href="/maharashtra-board-maths-tuition/"
-                  className="rounded-full border border-hairline bg-canvas px-3 py-2 text-ink hover:border-accent/40 hover:text-accent"
-                >
-                  Maharashtra Board
                 </Link>
               </div>
             </div>

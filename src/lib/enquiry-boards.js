@@ -1,6 +1,13 @@
-const junior = ['CBSE', 'ICSE', 'Maharashtra State Board'];
-const senior = ['CBSE', 'ISC', 'Maharashtra HSC'];
-export const enquiryBoards = [...new Set([...junior, ...senior])];
+const junior = ['CBSE', 'ICSE'];
+const senior = ['CBSE', 'ISC', 'HSC'];
+export const enquiryBoards = [
+  'CBSE',
+  'ICSE',
+  'ISC',
+  'HSC',
+  'Maharashtra State Board',
+  'Maharashtra HSC',
+];
 
 export function boardsForGrade(grade) {
   if ([7, 8, 9, 10].includes(grade)) return junior;

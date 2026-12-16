@@ -3,6 +3,7 @@
 import { AdmissionLink } from "@/components/AdmissionDialog";
 import Image from "next/image";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { SITE_CONFIG, getPhoneHref } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
@@ -75,9 +76,13 @@ export function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-hairline bg-stone px-3.5 text-xs font-semibold tracking-wide text-ink lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-stone text-ink transition-colors hover:border-accent/40 hover:bg-accent-soft lg:hidden"
         >
-          {mobileOpen ? "Close" : "Menu"}
+          {mobileOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
         </button>
       </div>
 

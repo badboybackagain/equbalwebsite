@@ -8,7 +8,6 @@ const enquiryPages = new Set([
   '/maths-tuition-kharadi',
   '/cbse-maths-tuition',
   '/icse-maths-tuition',
-  '/maharashtra-board-maths-tuition',
 ]);
 
 export function verifiedSourcePage(path) {

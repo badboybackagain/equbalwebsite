@@ -37,8 +37,8 @@ function boardForGrade(board: string, grade: number) {
   if (["ICSE / ISC", "ICSE", "ISC"].includes(board)) {
     return boards.find((option) => option === "ICSE" || option === "ISC") ?? "";
   }
-  if (["Maharashtra State Board", "Maharashtra HSC"].includes(board)) {
-    return boards.find((option) => option.startsWith("Maharashtra")) ?? "";
+  if (board === "HSC") {
+    return boards.includes("HSC") ? "HSC" : "";
   }
   return "";
 }
@@ -315,7 +315,7 @@ export function LeadForm({
             <option value="">{boards.length ? "Select Board" : "Select a class first"}</option>
             {boards.map((b) => (
               <option key={b} value={b}>
-                {b.startsWith("Maharashtra") ? "Maharashtra Board" : b}
+                {b}
               </option>
             ))}
           </select>

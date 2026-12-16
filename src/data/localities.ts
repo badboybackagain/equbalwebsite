@@ -61,7 +61,7 @@ export const KHARADI_LOCALITIES: LocalityNode[] = [
     zone: "West & Airport Corridor",
     relationship: "Western neighbour along Nagar Road",
     accessNote:
-      "Connected straight across Kharadi Bypass toward Forest County for after school CBSE, ICSE, and SSC batches.",
+      "Connected straight across Kharadi Bypass toward Forest County for after school CBSE, ICSE, and HSC batches.",
   },
   {
     id: "wadgaon-sheri",

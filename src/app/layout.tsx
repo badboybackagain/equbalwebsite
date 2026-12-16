@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
   title: {
     default:
-      "Equbal Classes | Maths Tuition in Kharadi, Pune (Classes 7 to 12 · CBSE, ICSE/ISC, State Board)",
+      "Equbal Classes | Maths Tuition in Kharadi, Pune (Classes 7 to 12 · CBSE, ICSE, HSC)",
     template: "%s",
   },
   description:
-    "Equbal Classes (equbalmaths.com). Specialist Mathematics tuition in Kharadi, Pune since 2015 with 15 years of teaching experience. Classes 7 to 12 across CBSE, ICSE, ISC, and Maharashtra Board, with up to 20 students per batch, weekly tests, and extra Sunday classes.",
+    "Equbal Classes (equbalmaths.com). Specialist Mathematics tuition in Kharadi, Pune since 2015 with 15 years of teaching experience. Classes 7 to 12 across CBSE, ICSE / ISC, and HSC, with up to 20 students per batch, weekly tests, and Free Sunday extra classes.",
   alternates: {
     canonical: absoluteUrl("/"),
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: "Equbal Classes | Maths Tuition in Kharadi, Pune",
     description:
-      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE/ISC & Maharashtra State Board. 15 years of teaching experience and up to 20 students per batch.",
+      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC & HSC. 15 years of teaching experience and up to 20 students per batch.",
     images: [
       {
         url: absoluteUrl("/images/classroom/classroom-focused-study.webp"),
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Equbal Classes | Maths Tuition in Kharadi, Pune",
     description:
-      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE/ISC & Maharashtra State Board.",
+      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC & HSC.",
     images: [absoluteUrl("/images/classroom/classroom-focused-study.webp")],
   },
   robots: indexable

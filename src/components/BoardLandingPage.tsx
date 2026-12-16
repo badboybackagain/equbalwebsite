@@ -9,7 +9,7 @@ import type { BoardInfo } from "@/data/curriculum";
 import { buildBreadcrumbSchema, buildCourseSchema } from "@/lib/schema";
 
 export function BoardLandingPage({ board }: { board: BoardInfo }) {
-  const defaultBoard = board.slug === "maharashtra-board" ? "Maharashtra State Board" : board.shortName;
+  const defaultBoard = board.shortName;
   const grades = [7, 8, 9, 10, 11, 12];
 
   return (

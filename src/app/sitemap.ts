@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/maths-tuition-kharadi/",
     "/cbse-maths-tuition/",
     "/icse-maths-tuition/",
-    "/maharashtra-board-maths-tuition/",
     "/class-7-maths-tuition/",
     "/class-8-maths-tuition/",
     "/class-9-maths-tuition/",

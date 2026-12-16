@@ -1,4 +1,4 @@
-export type BoardSlug = "cbse" | "icse" | "maharashtra-board";
+export type BoardSlug = "cbse" | "icse";
 export type GradeNumber = 7 | 8 | 9 | 10 | 11 | 12;
 
 export interface AudienceFit {
@@ -261,107 +261,6 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
       },
     ],
   },
-  "maharashtra-board": {
-    slug: "maharashtra-board",
-    path: "/maharashtra-board-maths-tuition/",
-    name: "Maharashtra State Board Mathematics",
-    shortName: "State Board (SSC / HSC)",
-    title: "Maharashtra State Board Maths Tuition in Kharadi, Pune | Equbal Classes",
-    metaDescription:
-      "Maharashtra State Board (SSC & HSC) Maths tuition in Kharadi, Pune for Classes 7 to 12 at Equbal Classes. Balanced Algebra & Geometry mastery, max 20 students, weekly tests.",
-    heroHeadline: "Master SSC Algebra & Geometry and HSC Maths Without Memorising Proofs.",
-    heroSubheadline:
-      "Designed for Maharashtra State Board students (Classes 7 to 12 SSC & HSC) seeking balanced command over Maths Part 1 and Part 2, regular weekly tests, and calm exam confidence.",
-    whoIsThisFor: [
-      {
-        profile: "SSC students confident in Algebra (Part 1) who lose marks in Geometry (Part 2)",
-        detail:
-          "Many students treat theorems as paragraphs to memorise. We teach how to read a diagram and construct proofs logically.",
-      },
-      {
-        profile: "Students who finish textbook exercises yet struggle with Problem Set or HOTS questions",
-        detail:
-          "Structured practice goes beyond solved examples so challenging board activity sheet and Problem Set questions feel familiar.",
-      },
-      {
-        profile: "HSC Class 11 & 12 students adjusting to Paper 1 & Paper 2 Calculus and Vectors",
-        detail:
-          "Lessons connect SSC foundations to HSC topics such as differentiation, integration, and logic.",
-      },
-      {
-        profile: "Parents wanting consistent weekly accountability in a small batch",
-        detail:
-          "With up to 20 students per batch, weekly tests, chapter assessments, and extra Sunday classes (10 AM to 2 PM), students receive support throughout the year.",
-      },
-    ],
-    benefits: [
-      {
-        title: "Balanced Attention to Part 1 & Part 2",
-        outcome:
-          "Neither Algebra nor Geometry pulls down your child's overall Mathematics score.",
-      },
-      {
-        title: "Logical Geometry Proof Training",
-        outcome:
-          "Students understand 'Given', 'To Prove', and diagram clues instead of blanking out during exams.",
-      },
-      {
-        title: "Weekly Tests and Chapter Assessments",
-        outcome:
-          "Continuous written tests catch recurring sign and construction errors well before prelims.",
-      },
-      {
-        title: "Sunday Extra Support (10 AM to 2 PM)",
-        outcome:
-          "Dedicated extra time to revisit difficult HSC or SSC chapters and clear doubts individually.",
-      },
-    ],
-    curriculumSnapshot: [
-      {
-        area: "Classes 7 to 8 (State Board)",
-        summary: "Core arithmetic fluency, algebraic operations, variation, and foundational geometry properties.",
-      },
-      {
-        area: "Classes 9 to 10 SSC (Maths 1 & 2)",
-        summary: "Preparation for both papers covering Algebra problem sets, Geometry theorems, constructions, and board formats.",
-      },
-      {
-        area: "Classes 11 to 12 HSC (Maths 1 & 2)",
-        summary: "Logic, matrices, trigonometry, vectors, 3D geometry, calculus, and board test series.",
-      },
-    ],
-    roadmap: [
-      {
-        phase: "1. Understanding Both Papers",
-        detail: "Build strong fundamentals across both Algebra and Geometry / Paper 1 and Paper 2 from week one.",
-      },
-      {
-        phase: "2. Weekly Written Evaluation",
-        detail: "Verify every chapter through weekly and chapter tests plus Sunday doubt resolution.",
-      },
-      {
-        phase: "3. SSC / HSC Board Test Series",
-        detail: "Timed practice with full papers focused on neat presentation, constructions, and time management.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Are both Maths Part 1 (Algebra) and Maths Part 2 (Geometry) covered equally?",
-        answer:
-          "Yes. Both papers are taught and tested regularly with equal emphasis on theorems, constructions, and Balbharati Problem Sets.",
-      },
-      {
-        question: "Do you offer HSC Class 11 and 12 Maharashtra State Board coaching?",
-        answer:
-          "Yes. Both Class 11 and Class 12 HSC Mathematics (Part 1 & Part 2) are taught in batches capped at 20 students.",
-      },
-      {
-        question: "How can parents enquire about available batches?",
-        answer:
-          "Use the enquiry form below or call +91 91758 91704. We respond within 24 hours.",
-      },
-    ],
-  },
 };
 
 export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
@@ -370,12 +269,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-7-maths-tuition/",
     label: "Class 7 Maths Tuition",
     stageLabel: "Middle School Foundation",
-    title: "Class 7 Maths Tuition in Kharadi, Pune | CBSE, ICSE & State Board | Equbal Classes",
+    title: "Class 7 Maths Tuition in Kharadi, Pune | CBSE & ICSE | Equbal Classes",
     metaDescription:
       "Class 7 Maths tuition in Kharadi, Pune at Equbal Classes. Designed to build strong fundamentals before algebra and geometry get harder. Max 20 students/batch.",
     heroHeadline: "Class 7 Is Where Arithmetic Turns Into Algebra. Build the Right Habits Early.",
     heroSubheadline:
-      "Designed for Class 7 students across CBSE, ICSE, and Maharashtra State Board to reduce sign errors, understand variables clearly, and gain lasting confidence.",
+      "Designed for Class 7 students across CBSE and ICSE to reduce sign errors, understand variables clearly, and gain lasting confidence.",
     whoIsThisFor: [
       {
         profile: "Students who did well up to Class 6 but feel confused by negative integers and 'x' in Class 7",
@@ -413,7 +312,6 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 7", path: "/cbse-maths-tuition/", fitSummary: "Clear explanations of integers, equations, ratios, and triangles based on the NCERT syllabus." },
       { board: "ICSE Class 7", path: "/icse-maths-tuition/", fitSummary: "Broad CISCE pacing covering commercial arithmetic, algebraic products, and geometry." },
-      { board: "State Board Class 7", path: "/maharashtra-board-maths-tuition/", fitSummary: "Strong foundational arithmetic, indices, equations, and angle reasoning." },
     ],
     curriculumSnapshot: [
       { area: "Number & Sign Fluency", summary: "Negative numbers, fractions, decimals, and rational operations without guesswork." },
@@ -443,12 +341,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-8-maths-tuition/",
     label: "Class 8 Maths Tuition",
     stageLabel: "Bridge to Secondary School",
-    title: "Class 8 Maths Tuition in Kharadi, Pune | CBSE, ICSE & State Board | Equbal Classes",
+    title: "Class 8 Maths Tuition in Kharadi, Pune | CBSE & ICSE | Equbal Classes",
     metaDescription:
       "Class 8 Maths tuition in Kharadi, Pune at Equbal Classes. Strengthen algebra, factorisation, and geometry before the transition to Class 9 board foundations.",
     heroHeadline: "Build a Strong Foundation in Class 8 for Classes 9 and 10",
     heroSubheadline:
-      "Designed for Class 8 students (CBSE, ICSE & State Board) to build algebraic fluency, geometric reasoning, and disciplined weekly test habits before high school begins.",
+      "Designed for Class 8 students (CBSE & ICSE) to build algebraic fluency, geometric reasoning, and disciplined weekly test habits before high school begins.",
     whoIsThisFor: [
       {
         profile: "Students who get confused by algebraic identities, brackets, and factorisation",
@@ -486,7 +384,6 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 8", path: "/cbse-maths-tuition/", fitSummary: "NCERT & Exemplar grounding in equations, quadrilaterals, factorisation, and mensuration." },
       { board: "ICSE Class 8", path: "/icse-maths-tuition/", fitSummary: "Thorough CISCE practice in compound interest, inequations, sets, and solid figures." },
-      { board: "State Board Class 8", path: "/maharashtra-board-maths-tuition/", fitSummary: "Expansion formulae, factorisation, parallel lines, and variation mastery." },
     ],
     curriculumSnapshot: [
       { area: "Algebraic Engine", summary: "Linear equations, identities, exponents, and confident factorisation." },
@@ -516,12 +413,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-9-maths-tuition/",
     label: "Class 9 Maths Tuition",
     stageLabel: "Board Foundation Year",
-    title: "Class 9 Maths Tuition in Kharadi, Pune | CBSE, ICSE & SSC | Equbal Classes",
+    title: "Class 9 Maths Tuition in Kharadi, Pune | CBSE & ICSE | Equbal Classes",
     metaDescription:
-      "Class 9 Maths tuition in Kharadi, Pune for CBSE, ICSE, and Maharashtra SSC at Equbal Classes. Prevent the Class 9 score drop with max 20 students, weekly tests, and clear Geometry proofs.",
+      "Class 9 Maths tuition in Kharadi, Pune for CBSE and ICSE at Equbal Classes. Prevent the Class 9 score drop with max 20 students, weekly tests, and clear Geometry proofs.",
     heroHeadline: "Stop the Sudden Class 9 Maths Drop Before It Becomes Class 10 Stress.",
     heroSubheadline:
-      "Designed for Class 9 students (CBSE, ICSE & SSC) adjusting to formal Geometry proofs, deeper Polynomials, and faster school pacing. Batches have up to 20 students.",
+      "Designed for Class 9 students (CBSE & ICSE) adjusting to formal Geometry proofs, deeper Polynomials, and faster school pacing. Batches have up to 20 students.",
     whoIsThisFor: [
       {
         profile: "Students whose marks dropped sharply between Class 8 and Class 9",
@@ -559,12 +456,11 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 9", path: "/cbse-maths-tuition/", fitSummary: "Polynomials, triangle congruence, circle theorems, coordinate plane, and Exemplar depth." },
       { board: "ICSE Class 9", path: "/icse-maths-tuition/", fitSummary: "Logarithms, expansions, midpoint & Pythagoras theorems, and introductory trigonometry." },
-      { board: "Maharashtra SSC Class 9", path: "/maharashtra-board-maths-tuition/", fitSummary: "Balanced Part 1 (Algebra) and Part 2 (Geometry proofs, circles, trigonometry) mastery." },
     ],
     curriculumSnapshot: [
       { area: "Real Numbers & Polynomials", summary: "Surds, factor/remainder logic, and linear equations in two variables." },
       { area: "Deductive Geometry", summary: "Triangle congruence, quadrilaterals, and circle proof reasoning." },
-      { area: "Mensuration & Trigonometry", summary: "3D surface/volume problems and early trigonometric ratios (ICSE/SSC)." },
+      { area: "Mensuration & Trigonometry", summary: "3D surface/volume problems and early trigonometric ratios." },
     ],
     roadmap: [
       { phase: "1. Bridge Class 8 to Class 9", detail: "Stabilise algebra speed and introduce proofreading habits from day one." },
@@ -589,12 +485,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-10-maths-tuition/",
     label: "Class 10 Board Maths Tuition",
     stageLabel: "Board Examination Year",
-    title: "Class 10 Board Maths Tuition in Kharadi, Pune | CBSE, ICSE & SSC | Equbal Classes",
+    title: "Class 10 Board Maths Tuition in Kharadi, Pune | CBSE & ICSE | Equbal Classes",
     metaDescription:
-      "Class 10 Board Maths tuition in Kharadi, Pune for CBSE, ICSE, and SSC at Equbal Classes. Weekly tests, structured board test series, max 20 students, and documented 98.5% / 98.4% board achievers.",
+      "Class 10 Board Maths tuition in Kharadi, Pune for CBSE and ICSE at Equbal Classes. Weekly tests, structured board test series, max 20 students, and documented 98.5% / 98.4% board achievers.",
     heroHeadline: "Walk Into the Class 10 Board Maths Exam Prepared, Calm, and On Time.",
     heroSubheadline:
-      "For Class 10 students preparing for CBSE, ICSE, and SSC board exams. Lessons cover the full syllabus, with weekly tests, chapter assessments, and timed practice.",
+      "For Class 10 students preparing for CBSE and ICSE board exams. Lessons cover the full syllabus, with weekly tests, chapter assessments, and timed practice.",
     whoIsThisFor: [
       {
         profile: "Students aiming for 90% or higher in their board exams",
@@ -632,7 +528,6 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 10", path: "/cbse-maths-tuition/", fitSummary: "Practice with NCERT textbooks and the Exemplar, plus questions that test reasoning and apply concepts to case studies." },
       { board: "ICSE Class 10", path: "/icse-maths-tuition/", fitSummary: "Commercial Maths (GST, Banking, Shares), Similarity, Circles, and Section A/B speed." },
-      { board: "Maharashtra SSC Class 10", path: "/maharashtra-board-maths-tuition/", fitSummary: "Full Maths 1 & Maths 2 coverage, Problem Sets, theorems, and board activity format." },
     ],
     curriculumSnapshot: [
       { area: "Algebra & Number Systems", summary: "Linear systems, quadratic modelling, AP, and financial/commercial modules." },
@@ -664,7 +559,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     stageLabel: "Senior Secondary Transition",
     title: "Class 11 Maths Tuition in Kharadi, Pune | CBSE, ISC & HSC | Equbal Classes",
     metaDescription:
-      "Class 11 Maths tuition in Kharadi, Pune for CBSE, ISC, and Maharashtra HSC at Equbal Classes. Bridge the transition from Class 10 to Class 11 with max 20 students, weekly tests, and Sunday doubt support.",
+      "Class 11 Maths tuition in Kharadi, Pune for CBSE, ISC, and HSC at Equbal Classes. Bridge the transition from Class 10 to Class 11 with max 20 students, weekly tests, and Sunday doubt support.",
     heroHeadline: "Handle the Steepest Jump in School Maths With Clarity From Class 10 to Class 11.",
     heroSubheadline:
       "Designed for Class 11 students (CBSE, ISC & HSC) stepping into Functions, Radian Trigonometry, Combinatorics, Conics, and Limits without letting the syllabus pace overwhelm them.",
@@ -705,7 +600,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 11", path: "/cbse-maths-tuition/", fitSummary: "Sets, functions, trigonometry, complex numbers, P&C, conics, and limits & derivatives." },
       { board: "ISC Class 11", path: "/icse-maths-tuition/", fitSummary: "CISCE Section A/B/C coverage from quadratic theory and conics to limits & statistics." },
-      { board: "Maharashtra HSC Class 11", path: "/maharashtra-board-maths-tuition/", fitSummary: "Full HSC Part 1 & Part 2 topics aligned to college unit and annual exams." },
+      { board: "HSC Class 11", path: "#enquire", fitSummary: "Full HSC Part 1 & Part 2 topics aligned to college unit and annual exams." },
     ],
     curriculumSnapshot: [
       { area: "Functions & Trigonometry", summary: "Graphical intuition for domain, range, and trigonometric transformations." },
@@ -724,7 +619,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "Class 11 introduces higher abstraction at a steeper pace, with functions, radian trigonometry, combinatorics, and limits. Steady weekly guidance keeps it manageable.",
       },
       {
-        question: "Do you cover CBSE, ISC, and Maharashtra HSC Class 11?",
+        question: "Do you cover CBSE, ISC, and HSC Class 11?",
         answer:
           "Yes, all three boards are supported in small batches of up to 20 students.",
       },
@@ -737,7 +632,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     stageLabel: "Senior Secondary Board",
     title: "Class 12 Board Maths Tuition in Kharadi, Pune | CBSE, ISC & HSC | Equbal Classes",
     metaDescription:
-      "Class 12 Board Maths tuition in Kharadi, Pune for CBSE, ISC, and Maharashtra HSC at Equbal Classes. Master Calculus, Vectors & Matrices with weekly tests, max 20 students, and structured board test series.",
+      "Class 12 Board Maths tuition in Kharadi, Pune for CBSE, ISC, and HSC at Equbal Classes. Master Calculus, Vectors & Matrices with weekly tests, max 20 students, and structured board test series.",
     heroHeadline: "Master Class 12 Calculus, Vectors, and Matrices for Board Day.",
     heroSubheadline:
       "Designed for Class 12 Board students (CBSE, ISC & HSC) seeking deep clarity in Differential & Integral Calculus, structured weekly testing, and board mock exams covering the full syllabus.",
@@ -778,7 +673,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     boardNote: [
       { board: "CBSE Class 12", path: "/cbse-maths-tuition/", fitSummary: "ITF, matrices, calculus, vectors & 3D, linear programming, probability, and case studies." },
       { board: "ISC Class 12", path: "/icse-maths-tuition/", fitSummary: "CISCE Section A/B/C coverage across calculus, determinants, probability, and 3D/vectors." },
-      { board: "Maharashtra HSC Class 12", path: "/maharashtra-board-maths-tuition/", fitSummary: "Complete HSC Maths 1 (Logic, Matrices, Vectors, 3D) & Maths 2 (Differentiation, Integration, DE)." },
+      { board: "HSC Class 12", path: "#enquire", fitSummary: "Complete HSC Maths 1 (Logic, Matrices, Vectors, 3D) & Maths 2 (Differentiation, Integration, DE)." },
     ],
     curriculumSnapshot: [
       { area: "Differential & Integral Calculus", summary: "Continuity, applications of derivatives, systematic integration, and differential equations." },
@@ -797,7 +692,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "We reinforce essential Class 11 trigonometry, functions, and derivative basics early, with support from Sunday extra classes (10 AM to 2 PM), so Class 12 Calculus makes sense.",
       },
       {
-        question: "Are CBSE, ISC, and Maharashtra HSC Class 12 all taught?",
+        question: "Are CBSE, ISC, and HSC Class 12 all taught?",
         answer:
           "Yes, each board's specific topics and question formats are covered in focused batches of up to 20 students.",
       },
@@ -812,9 +707,9 @@ export const HOME_FAQS = [
       "Equbal Classes (equbalmaths.com), established in 2015 and located opposite Forest County, Gate No. 1, Kharadi, Pune, specialises exclusively in Mathematics tuition for Classes 7 to 12, including dedicated Class 10 board preparation.",
   },
   {
-    question: "Which Maths classes in Kharadi support CBSE, ICSE / ISC, and Maharashtra Board students?",
+    question: "Which Maths classes in Kharadi support CBSE, ICSE / ISC, and HSC students?",
     answer:
-      "Equbal Classes supports CBSE, ICSE (Classes 7 to 10), ISC (Classes 11 to 12), and Maharashtra State Board (SSC & HSC) students with practice aligned with each board, weekly tests, and chapter assessments.",
+      "Equbal Classes supports CBSE, ICSE (Classes 7 to 10), ISC (Classes 11 to 12), and HSC (Classes 11 to 12) students with practice aligned with each board, weekly tests, and chapter assessments.",
   },
   {
     question: "Is there Mathematics tuition near Forest County and EON IT Park?",
@@ -834,7 +729,7 @@ export const HOME_FAQS = [
   {
     question: "Are Sunday extra Maths classes available in Kharadi?",
     answer:
-      "Yes. Alongside Monday to Saturday operating hours (4:00 PM to 9:00 PM), Equbal Classes runs Sunday extra classes from 10:00 AM to 2:00 PM to answer questions and reinforce difficult topics.",
+      "Yes. Alongside Monday to Saturday operating hours (4:00 PM to 9:00 PM), Equbal Classes runs Free Sunday extra classes from 10:00 AM to 2:00 PM to answer questions and reinforce difficult topics.",
   },
   {
     question: "Where can parents enquire about Class 11 and 12 Mathematics tuition near Wagholi or Kharadi?",

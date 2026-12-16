@@ -21,10 +21,10 @@ export const SITE_CONFIG = {
   locality: "Kharadi",
   postalCode: "411014",
   coursesSummary: "Mathematics for Classes 7 to 12",
-  boards: ["CBSE", "ICSE / ISC", "Maharashtra State Board"] as const,
+  boards: ["CBSE", "ICSE / ISC", "HSC"] as const,
   timings: {
     weekdays: "Monday to Saturday · 4:00 PM to 9:00 PM",
-    sunday: "Sunday Extra Classes · 10:00 AM to 2:00 PM",
+    sunday: "Free Sunday Extra Classes · 10:00 AM to 2:00 PM",
   },
   responseSla: "We will get back to you within 24 hours.",
   addressLine: "Opposite Forest County, Gate No. 1, Kharadi, Pune, Maharashtra",

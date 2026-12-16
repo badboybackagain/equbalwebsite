@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title:
     "Maths Tuition in Kharadi, Pune | Equbal Classes (Opposite Forest County, Gate No. 1)",
   description:
-    "Equbal Classes in Kharadi, Pune (Opposite Forest County, Gate No. 1) has offered specialist mathematics tuition since 2015 for Classes 7 to 12 across CBSE, ICSE, ISC, and Maharashtra State Board.",
+    "Equbal Classes in Kharadi, Pune (Opposite Forest County, Gate No. 1) has offered specialist mathematics tuition since 2015 for Classes 7 to 12 across CBSE, ICSE, ISC, and HSC.",
   alternates: {
     canonical: absoluteUrl("/maths-tuition-kharadi/"),
   },
@@ -59,7 +59,7 @@ export default function KharadiTuitionPage() {
             <p className="mt-4 text-base leading-relaxed text-charcoal sm:text-lg">
               Established in 2015 with 15 years of teaching experience, Equbal
               Classes teaches exclusively from its Kharadi classroom, serving
-              students across CBSE, ICSE / ISC, and Maharashtra State Board in
+              students across CBSE, ICSE / ISC, and HSC in
               focused batches of up to 20 students.
             </p>
             <div className="mt-7 flex flex-wrap gap-3.5">
@@ -114,14 +114,6 @@ export default function KharadiTuitionPage() {
                     className="font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
                   >
                     ICSE &amp; ISC Mathematics Tuition (Classes 7 to 12) →
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/maharashtra-board-maths-tuition/"
-                    className="font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
-                  >
-                    Maharashtra State Board SSC &amp; HSC (Classes 7 to 12) →
                   </Link>
                 </li>
               </ul>
