@@ -31,10 +31,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Hostinger deployment
 
-Use Node.js 24 with `npm ci`, `npm run build` and `npm start`. The website opens with its Coming Soon preview gate. Global noindex is controlled by `src/config/publication.js`. Sign in separately at `/submissions/login/` to access the dashboard.
+Use Node.js 24 with `npm ci`, `npm run build` and `npm start`. Public page indexing is controlled by `src/config/publication.js`. Sign in separately at `/submissions/login/` to access the dashboard.
 
 The public pages are pre-rendered. The enquiry form, submissions dashboard and webhook delivery use the Node server. The app accepts two server environment settings, listed in `.env.example`. Public business details live in `src/config/site.ts`.
 
-Set `LEADS_FILE_PATH` to the absolute path to EqubalMathsâ€™ own private version-1 lead store outside the deployment and web root. Use directory mode 0700 and file mode 0600 on Hostinger. Store the existing admin scrypt verifier under the admin key in credentials.json beside the lead store, using the same private permissions. Add the preview scrypt verifier under a separate preview key in the same file. The two sign-ins issue separate sessions. With the existing path available in the shell, `npm run leads:check` validates the store and access without writing.
+Set `LEADS_FILE_PATH` to the absolute path to EqubalMathsâ€™ own private version-1 lead store outside the deployment and web root. Use directory mode 0700 and file mode 0600 on Hostinger. Store the existing admin scrypt verifier under the admin key in credentials.json beside the lead store, using the same private permissions. With the existing path available in the shell, `npm run leads:check` validates the store and access without writing.
 
 The other server setting is `N8N_WEBHOOK_URL`. Use the external HTTPS endpoint in production and a loopback mock in development.

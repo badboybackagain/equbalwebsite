@@ -52,18 +52,17 @@ async function verifiedPath(path, hosted) {
   return actual;
 }
 
-export async function passwordVerifier(scope = 'admin') {
+export async function passwordVerifier() {
   const file = await verifiedPath(join(dirname(filePath()), 'credentials.json'), true);
   const info = await lstat(file);
   if (!info.isFile() || (process.platform !== 'win32' && (info.mode & 0o077))) {
     throw new StorageError('permissions');
   }
-  const credentials = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8'));
-  const verifier = credentials[scope];
-  if (typeof verifier !== 'string' || !/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/.test(verifier)) {
+  const { admin } = JSON.parse(await readFile(/* turbopackIgnore: true */ file, 'utf8'));
+  if (typeof admin !== 'string' || !/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/.test(admin)) {
     throw new StorageError('configuration');
   }
-  return verifier;
+  return admin;
 }
 
 async function syncDirectory(path) {

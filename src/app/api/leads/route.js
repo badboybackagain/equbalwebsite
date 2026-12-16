@@ -1,5 +1,4 @@
 import { after } from 'next/server';
-import { hasPreviewSession } from '../../../lib/server/auth/preview.js';
 import { getLeadRepository } from '../../../lib/server/leads/repository.js';
 import { StorageError } from '../../../lib/server/storage/store.js';
 import { getDelivery } from '../../../lib/server/webhook/delivery.js';
@@ -33,7 +32,6 @@ function sourcePage(request, bodySourcePage) {
 export async function POST(request) {
   try {
     if (!sameOrigin(request)) return respond({ error: 'Submit this enquiry from Equbal Classes.' }, 403);
-    if (!await hasPreviewSession(request).catch(() => false)) return respond({ error: 'Preview access required.' }, 401);
     const id = leadId.safeParse(request.headers.get('Idempotency-Key'));
     if (!id.success) return respond({ error: 'Refresh the form and try again.' }, 400);
     const parsed = enquiry.safeParse(await readSmallJson(request, 8192));

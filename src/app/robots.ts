@@ -3,7 +3,6 @@ import { siteOrigin } from "@/config/publication.js";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    // Allow crawlers to read the site's noindex directives on public pages.
     rules: {
       userAgent: "*",
       allow: "/",

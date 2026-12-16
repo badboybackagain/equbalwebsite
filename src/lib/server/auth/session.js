@@ -17,37 +17,37 @@ const sessionSchema = z.object({
   revokedAt: z.number().int().nonnegative().nullable(),
 });
 
-export async function verifyPassword(candidate, scope = 'admin') {
+export async function verifyPassword(candidate) {
   if (typeof candidate !== 'string' || candidate.length > 512) return false;
-  const [, salt, digest] = (await passwordVerifier(scope)).split(':');
+  const [, salt, digest] = (await passwordVerifier()).split(':');
   const expected = Buffer.from(digest, 'hex');
   return timingSafeEqual(await derive(candidate, Buffer.from(salt, 'hex'), expected.length), expected);
 }
 
-async function sessionPath(token, scope) {
-  const verifier = await passwordVerifier(scope);
-  const digest = createHash('sha256').update(scope).update(verifier).update(token).digest('hex');
-  return 'auth/' + scope + '-sessions/' + digest + '.json';
+async function sessionPath(token) {
+  const adminVerifier = await passwordVerifier();
+  const digest = createHash('sha256').update('admin').update(adminVerifier).update(token).digest('hex');
+  return 'auth/admin-sessions/' + digest + '.json';
 }
 
-export function sessionCookie(token, maxAge = sessionAge, cookieName = SESSION_COOKIE) {
+export function sessionCookie(token, maxAge = sessionAge) {
   if (token && !tokenPattern.test(token)) throw new Error('Invalid session token');
-  return `${cookieName}=${token || ''}; Path=/; Max-Age=${maxAge}; Secure; HttpOnly; SameSite=Strict`;
+  return `${SESSION_COOKIE}=${token || ''}; Path=/; Max-Age=${maxAge}; Secure; HttpOnly; SameSite=Strict`;
 }
 
-export async function createSession(scope = 'admin') {
+export async function createSession() {
   const token = randomBytes(32).toString('base64url');
   const now = Date.now();
-  const created = await getStore().create(await sessionPath(token, scope), {
+  const created = await getStore().create(await sessionPath(token), {
     version: 1, issuedAt: now, expiresAt: now + sessionAge * 1000, revokedAt: null,
   }, { ttlDays: 1 });
   if (!created) throw new Error('Operator session could not be issued');
   return token;
 }
 
-export async function readSession(token, scope = 'admin') {
+export async function readSession(token) {
   if (!token || !tokenPattern.test(token)) return null;
-  const pathname = await sessionPath(token, scope);
+  const pathname = await sessionPath(token);
   const entry = await getStore().read(pathname);
   if (!entry) return null;
   const session = sessionSchema.parse(entry.value);
