@@ -212,10 +212,10 @@ export default function HomePage() {
                 Explore Our Results
               </a>
               <a
-                href={getPhoneHref()}
-                className="px-2 py-2 text-sm font-medium text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
+                href="#enquire"
+                className="rounded-xl border border-hairline bg-canvas px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-accent/40 hover:bg-accent-soft"
               >
-                {SITE_CONFIG.phoneDisplay}
+                Contact Us
               </a>
             </div>
           </div>
