@@ -312,6 +312,9 @@ export default function HomePage() {
       <section className="border-b border-hairline bg-canvas py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <Reveal className="lg:col-span-5">
+            <p className="mx-auto mb-4 max-w-sm font-mono text-xs uppercase tracking-[0.14em] text-muted lg:hidden">
+              Meet Your Mathematics Mentor
+            </p>
             <div className="mx-auto max-w-sm overflow-hidden rounded-3xl border border-hairline bg-stone p-2.5 shadow-sm">
               <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-canvas">
                 <Image
@@ -332,7 +335,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal className="lg:col-span-7" delayMs={80}>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+            <p className="hidden font-mono text-xs uppercase tracking-[0.14em] text-muted lg:block">
               <TextDecoder
                 text="Meet Your Mathematics Mentor"
                 glyphs="∑∫π√Δθλ∞∂≈"

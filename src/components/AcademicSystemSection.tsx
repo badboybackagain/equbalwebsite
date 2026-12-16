@@ -121,20 +121,20 @@ export function AcademicSystemSection() {
           </h3>
           <dl className="mt-5 divide-y divide-hairline border-y border-hairline text-sm">
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="font-medium text-ink">Monday to Saturday</dt>
-              <dd className="font-mono text-xs font-semibold text-ink">
+              <dt className="min-w-0 font-medium text-ink">Monday to Saturday</dt>
+              <dd className="shrink-0 whitespace-nowrap text-right font-mono text-xs font-semibold text-ink">
                 4:00 PM to 9:00 PM
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="font-medium text-ink">Free Sunday Extra Classes</dt>
-              <dd className="font-mono text-xs font-semibold text-ink">
+              <dt className="min-w-0 font-medium text-ink">Free Sunday Extra Classes</dt>
+              <dd className="shrink-0 whitespace-nowrap text-right font-mono text-xs font-semibold text-ink">
                 10:00 AM to 2:00 PM
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="font-medium text-ink">Maximum Batch Size</dt>
-              <dd className="font-mono text-xs font-semibold text-ink">
+              <dt className="min-w-0 font-medium text-ink">Maximum Batch Size</dt>
+              <dd className="shrink-0 whitespace-nowrap text-right font-mono text-xs font-semibold text-ink">
                 {SITE_CONFIG.maxBatchSize} Students
               </dd>
             </div>

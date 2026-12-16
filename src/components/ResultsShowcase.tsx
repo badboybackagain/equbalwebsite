@@ -155,7 +155,7 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
             rel="noopener"
             className="inline-flex min-h-11 items-center rounded-xl border border-hairline bg-canvas px-3 text-xs font-semibold text-ink transition-colors hover:border-ink"
           >
-            View original {formatAcademicYear(activeYear.year)} poster
+            View {formatAcademicYear(activeYear.year)} Official Results Sheet
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
