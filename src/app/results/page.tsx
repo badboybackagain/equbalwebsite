@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { ResultsShowcase } from "@/components/ResultsShowcase";
@@ -68,11 +67,6 @@ export default function ResultsPage() {
           <ResultsShowcase mode="full" />
         </div>
       </section>
-
-      <CtaBand
-        heading="Behind every result is steady weekly practice."
-        subtext="Enquire to learn about upcoming CBSE, ICSE/ISC, and Maharashtra Board batches in Kharadi."
-      />
 
       <section id="enquire" className="bg-canvas py-14 sm:py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

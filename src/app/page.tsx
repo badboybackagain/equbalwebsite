@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AcademicSystemSection } from "@/components/AcademicSystemSection";
 import { ClassroomStorySection } from "@/components/ClassroomStorySection";
-import { CtaBand } from "@/components/CtaBand";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
@@ -22,39 +21,6 @@ import {
   buildPersonSchema,
   buildWebsiteSchema,
 } from "@/lib/schema";
-
-const PARENT_BENEFITS = [
-  {
-    feature: "Dedicated Mathematics Specialist",
-    benefit:
-      "Every teaching hour, worksheet, and evaluation focuses solely on Maths.",
-  },
-  {
-    feature: "Maximum 20 Students Per Batch",
-    benefit:
-      "Smaller batches give quieter students room to ask questions and let the teacher review each student’s written work.",
-  },
-  {
-    feature: "Chapter Assessments",
-    benefit:
-      "Confirms that your child understands the current chapter before moving forward to harder topics.",
-  },
-  {
-    feature: "Weekly Written Tests",
-    benefit:
-      "Identifies learning gaps and careless calculation errors early, long before school terminal examinations arrive.",
-  },
-  {
-    feature: "Sunday Extra Classes (10 AM to 2 PM)",
-    benefit:
-      "Additional dedicated weekend support to clear pending doubts and strengthen difficult chapters without rushing.",
-  },
-  {
-    feature: "Structured Test Series",
-    benefit:
-      "Builds familiarity with CBSE, ICSE/ISC, and Maharashtra Board question patterns and time management for three hour exams.",
-  },
-];
 
 const COMPARISON_ROWS = [
   {
@@ -399,41 +365,6 @@ export default function HomePage() {
               tracking weekly tests, and guiding Sunday doubt sessions.
             </p>
 
-            <dl className="mt-7 grid grid-cols-2 gap-4 border-y border-hairline py-5 sm:grid-cols-4">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  Experience
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-ink">
-                  15 Years
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  Batch Cap
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-ink">
-                  Max 20
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  Specialisation
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-ink">
-                  Maths 7 to 12
-                </dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">
-                  Sunday Support
-                </dt>
-                <dd className="mt-1 text-base font-semibold text-ink">
-                  10 AM to 2 PM
-                </dd>
-              </div>
-            </dl>
-
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <AdmissionLink
                 href="#enquire"
@@ -493,48 +424,6 @@ export default function HomePage() {
           </Reveal>
 
           <ClassroomStorySection />
-        </div>
-      </section>
-
-      {/* SECTION 2C: SPECIALIST POSITIONING — FEATURE TO PARENT BENEFIT */}
-      <section className="border-b border-hairline bg-canvas py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-8 md:flex-row md:items-end">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                  Why Specialist Maths Coaching
-                </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                  How We Help Students Make Progress
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm text-muted">
-                Our academic routine is designed so
-                parents see progress before exam week.
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-10 grid gap-px border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
-            {PARENT_BENEFITS.map((item, idx) => (
-              <Reveal key={item.feature} delayMs={idx * 40}>
-                <div className="story-card flex h-full flex-col justify-between bg-canvas p-6">
-                  <div>
-                    <span className="font-mono text-xs text-muted">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-2 text-lg font-semibold text-ink">
-                      {item.feature}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-charcoal">
-                      {item.benefit}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -805,88 +694,63 @@ export default function HomePage() {
       {/* SECTION 8: VERIFIED GOOGLE REVIEWS MARQUEE */}
       <ReviewsMarquee />
 
-      {/* SECTION 8B: CLASSROOM COMMUNITY */}
-      <section className="border-b border-hairline bg-canvas py-16 sm:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-6">
-            <div className="border border-hairline bg-canvas p-2.5">
-              <div className="relative aspect-[4/3] overflow-hidden bg-stone">
-                <Image
-                  src="/images/classroom/equbal-classes-community.webp"
-                  alt="Teacher and students at the Equbal Classes classroom in Kharadi"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              Verified Local Presence · Since 2015
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              An Established Classroom Parents Can Visit and Verify Directly.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-charcoal sm:text-base">
-              Read reviews, view classroom photos, and get directions on Google.
-              You can also call us at{" "}
-              <a
-                href={getPhoneHref()}
-                className="font-semibold text-ink underline decoration-hairline underline-offset-4 hover:decoration-ink"
-              >
-                {SITE_CONFIG.phoneDisplay}
-              </a>
-              .
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={SITE_CONFIG.googleBusinessProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-ink px-5 py-3 text-xs font-semibold tracking-wide text-canvas hover:bg-charcoal"
-              >
-                View on Google
-              </a>
-              <Link
-                href="/about/"
-                className="border border-hairline bg-stone px-5 py-3 text-xs font-semibold text-ink hover:border-ink"
-              >
-                About Equbal Classes
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 9: KHARADI MAP AND NEIGHBOURHOOD ACCESS */}
+      {/* SECTION 9: VERIFIED LOCAL PRESENCE & KHARADI MAP */}
       <section
         id="local-presence"
         className="border-b border-hairline bg-stone py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-10 max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
-                Kharadi &amp; East Pune Accessibility
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Your Neighbourhood Maths Classroom in Kharadi.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                Equbal Classes operates from its Kharadi classroom (Opposite
-                Forest County, Gate No. 1). Find the classroom on Google Maps
-                and select your neighbourhood for local access details.
-              </p>
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+                  Kharadi &amp; East Pune Accessibility · Since 2015
+                </p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+                  Your Neighbourhood Maths Classroom in Kharadi.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
+                  Equbal Classes operates directly from its classroom opposite Forest
+                  County, Gate No. 1, Kharadi. Read parent reviews, inspect
+                  directions, and check nearby East Pune access below.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={SITE_CONFIG.googleBusinessProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-ink px-5 py-3 text-xs font-semibold tracking-wide text-canvas hover:bg-charcoal"
+                  >
+                    View on Google
+                  </a>
+                  <Link
+                    href="/about/"
+                    className="border border-hairline bg-canvas px-5 py-3 text-xs font-semibold text-ink hover:border-ink"
+                  >
+                    About Equbal Classes
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="border border-hairline bg-canvas p-2.5">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-stone">
+                    <Image
+                      src="/images/classroom/equbal-classes-community.webp"
+                      alt="Teacher and students at the Equbal Classes classroom in Kharadi"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
 
           <NeighbourhoodMap />
         </div>
       </section>
-
-      <CtaBand />
 
       {/* SECTION 10: GEO DIRECT-ANSWER FAQS */}
       <section

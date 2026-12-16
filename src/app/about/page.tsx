@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
@@ -174,8 +173,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <CtaBand />
 
       <section id="enquire" className="bg-stone py-14 sm:py-16">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

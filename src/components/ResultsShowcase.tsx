@@ -178,16 +178,44 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
               key={`${activeYear.year}-top-${student.name}`}
               className="story-card flex flex-col justify-between rounded-2xl border border-hairline bg-canvas p-4 shadow-xs lg:p-6"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-                    Top Achiever #{idx + 1} · {formatAcademicYear(activeYear.year)}
-                  </span>
-                  <span className="shrink-0 rounded-full border border-hairline bg-stone px-2 py-0.5 font-mono text-[10px] font-medium text-ink">
-                    {student.board}
-                  </span>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3.5">
+                  {student.portraitImage && (
+                    <div className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-stone lg:w-24">
+                      <Image
+                        src={student.portraitImage}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 96px, 80px"
+                        className="object-cover"
+                        style={{
+                          objectPosition: student.portraitCrop?.position,
+                          transformOrigin: student.portraitCrop?.position,
+                          scale: student.portraitCrop?.zoom,
+                        }}
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <h4 className="text-base leading-snug font-semibold text-ink lg:text-lg">
+                      {student.name}
+                    </h4>
+                    {student.school && (
+                      <p className="mt-1 text-xs font-medium text-muted">
+                        {student.school} School
+                      </p>
+                    )}
+                  </div>
                 </div>
-                <p className="mt-4 text-4xl font-semibold tracking-tight text-ink">
+                <span className="shrink-0 rounded-full border border-hairline bg-stone px-2 py-0.5 font-mono text-[10px] font-medium text-ink">
+                  {student.board}
+                </span>
+              </div>
+              <div className="mt-5 border-t border-hairline pt-4">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+                  Top Achiever #{idx + 1} · {formatAcademicYear(activeYear.year)}
+                </span>
+                <p className="mt-2 text-4xl font-semibold tracking-tight text-ink">
                   {student.overallPercent}
                 </p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
@@ -203,34 +231,6 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
                     {student.subjectNote}
                   </p>
                 )}
-              </div>
-              <div className="mt-5 flex items-center gap-3 border-t border-hairline pt-4">
-                {student.portraitImage && (
-                  <div className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-stone lg:w-24">
-                    <Image
-                      src={student.portraitImage}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 96px, 80px"
-                      className="object-cover"
-                      style={{
-                        objectPosition: student.portraitCrop?.position,
-                        transformOrigin: student.portraitCrop?.position,
-                        scale: student.portraitCrop?.zoom,
-                      }}
-                    />
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <h4 className="text-base leading-snug font-semibold text-ink lg:text-lg">
-                    {student.name}
-                  </h4>
-                  {student.school && (
-                    <p className="mt-1 text-xs font-medium text-muted">
-                      {student.school} School
-                    </p>
-                  )}
-                </div>
               </div>
             </article>
           ))}
@@ -300,12 +300,12 @@ export function ResultsShowcase({ mode = "preview" }: { mode?: "preview" | "full
           </AdmissionLink>
         </div>
       </div>
-      <ResultsContext />
+      <ResultsContext showReasons={mode === "full"} />
     </div>
   );
 }
 
-function ResultsContext() {
+function ResultsContext({ showReasons }: { showReasons: boolean }) {
   return (
     <div className="space-y-5">
       {/* Primary Evidence Metric Flex */}
@@ -356,31 +356,33 @@ function ResultsContext() {
         </div>
       </div>
 
-      <div className="border border-hairline bg-canvas p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-baseline">
-          <h3 className="text-lg font-semibold text-ink">
-            Why Choose Equbal Classes? Follow the Evidence.
-          </h3>
-          <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
-            Consistent outcomes built on classroom structure
-          </span>
+      {showReasons && (
+        <div className="border border-hairline bg-canvas p-5 sm:p-6">
+          <div className="flex flex-col justify-between gap-2 border-b border-hairline pb-4 sm:flex-row sm:items-baseline">
+            <h3 className="text-lg font-semibold text-ink">
+              Why Choose Equbal Classes? Follow the Evidence.
+            </h3>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+              Consistent outcomes built on classroom structure
+            </span>
+          </div>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {EVIDENCE_REASONS.map((item) => (
+              <div key={item.label} className="border-l-2 border-ink pl-3.5">
+                <p className="font-mono text-xs uppercase tracking-wider text-muted">
+                  {item.metric}
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-ink">
+                  {item.label}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-charcoal">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {EVIDENCE_REASONS.map((item) => (
-            <div key={item.label} className="border-l-2 border-ink pl-3.5">
-              <p className="font-mono text-xs uppercase tracking-wider text-muted">
-                {item.metric}
-              </p>
-              <p className="mt-0.5 text-sm font-semibold text-ink">
-                {item.label}
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-charcoal">
-                {item.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
