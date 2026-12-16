@@ -1,5 +1,4 @@
-const junior = ['CBSE', 'ICSE'];
-const senior = ['CBSE', 'ICSE', 'HSC'];
+const boards = ['CBSE', 'ICSE', 'HSC'];
 export const enquiryBoards = [
   'CBSE',
   'ICSE',
@@ -10,7 +9,6 @@ export const enquiryBoards = [
 ];
 
 export function boardsForGrade(grade) {
-  if ([7, 8, 9, 10].includes(grade)) return junior;
-  if ([11, 12].includes(grade)) return senior;
+  if ([7, 8, 9, 10, 11, 12].includes(grade)) return boards;
   return [];
 }
