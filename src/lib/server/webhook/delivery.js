@@ -27,7 +27,7 @@ function webhookUrl({ url, local }) {
     const endpoint = new URL(url);
     if (endpoint.username || endpoint.password || endpoint.hash) return null;
     const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(endpoint.hostname);
-    if (local) return loopback && ['http:', 'https:'].includes(endpoint.protocol) ? endpoint : null;
+    if (local) return endpoint.protocol === 'https:' || (loopback && endpoint.protocol === 'http:') ? endpoint : null;
     return endpoint.protocol === 'https:' && !loopback ? endpoint : null;
   } catch { return null; }
 }
@@ -97,7 +97,7 @@ export function createWebhookDelivery(store, repository, config) {
 export function getDelivery() {
   const store = getStore();
   return createWebhookDelivery(store, createLeadRepository(store), {
-    url: process.env.N8N_WEBHOOK_URL, local: store.local,
+    url: process.env.N8N_WEBHOOK_URL || process.env.WEBHOOK_URL, local: store.local,
   });
 }
 export function retryDelivery(id, options) { return getDelivery().retry(id, options); }
