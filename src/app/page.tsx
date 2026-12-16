@@ -15,7 +15,6 @@ import { ReviewsMarquee } from "@/components/ReviewsMarquee";
 import { EditorialHeading } from "@/components/EditorialHeading";
 import { TextDecoder } from "@/components/shadcn-space/animated-text/animated-text-09";
 import ComparisonCard from "@/components/shadcn-space/card/card-21";
-import { NumberTicker } from "@/components/shadcn-space/number-ticker/number-ticker-01";
 import { SITE_CONFIG, getPhoneHref } from "@/config/site";
 import { HOME_FAQS } from "@/data/curriculum";
 import {
@@ -293,7 +292,7 @@ export default function HomePage() {
                 Experience
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                <NumberTicker end={15} start={5} duration={1.1} suffix=" Years" /> of Teaching
+                15 Years of Teaching
               </p>
               <p className="text-xs text-muted">
                 Established 2015 · Maths Specialist
@@ -304,7 +303,7 @@ export default function HomePage() {
                 Batch Limit
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                Max <NumberTicker end={20} start={8} duration={1.1} /> Students
+                Max 20 Students
               </p>
               <p className="text-xs text-muted">
                 Classes 7 to 12 · CBSE, ICSE/ISC, State
@@ -337,7 +336,7 @@ export default function HomePage() {
                 Reported Results
               </p>
               <p className="mt-1 text-base font-semibold text-ink">
-                <NumberTicker end={98.5} start={85} decimals={1} duration={1.3} suffix="%" /> / 98.4% Top
+                98.5% / 98.4% Top
               </p>
               <p className="text-xs text-muted">
                 20 (2024 to 2025) &amp; 18 (2025 to 2026) scored 90%+

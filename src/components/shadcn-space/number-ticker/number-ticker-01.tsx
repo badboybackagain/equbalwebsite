@@ -22,12 +22,12 @@ export function NumberTicker({
   className,
 }: NumberTickerProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const hasAnimatedRef = useRef(false);
   const [value, setValue] = useState(end);
-  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || hasAnimated) return;
+    if (!el) return;
 
     if (
       typeof window === "undefined" ||
@@ -36,8 +36,11 @@ export function NumberTicker({
       return;
     }
 
+    hasAnimatedRef.current = false;
+
     const startAnimation = () => {
-      setHasAnimated(true);
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
       let frame = 0;
       let startTime: number | null = null;
 
@@ -46,11 +49,12 @@ export function NumberTicker({
         const progress = timestamp - startTime;
         const percent = Math.min(progress / (duration * 1000), 1);
         const eased = 1 - Math.pow(1 - percent, 3);
-        const current = start + (end - start) * eased;
-        setValue(current);
 
         if (percent < 1) {
+          setValue(start + (end - start) * eased);
           frame = requestAnimationFrame(animate);
+        } else {
+          setValue(end);
         }
       };
 
@@ -74,7 +78,7 @@ export function NumberTicker({
       observer.disconnect();
       cleanupFrame?.();
     };
-  }, [start, end, duration, hasAnimated]);
+  }, [start, end, duration]);
 
   return (
     <span ref={ref} className={className}>
