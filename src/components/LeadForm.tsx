@@ -34,8 +34,8 @@ const CLASSES = [
 function boardForGrade(board: string, grade: number) {
   const boards = boardsForGrade(grade);
   if (boards.includes(board)) return board;
-  if (["ICSE / ISC", "ICSE", "ISC"].includes(board)) {
-    return boards.find((option) => option === "ICSE" || option === "ISC") ?? "";
+  if (board === "ICSE") {
+    return boards.includes("ICSE") ? "ICSE" : "";
   }
   if (board === "HSC") {
     return boards.includes("HSC") ? "HSC" : "";

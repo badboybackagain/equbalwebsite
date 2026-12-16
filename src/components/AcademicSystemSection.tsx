@@ -51,9 +51,9 @@ const SYSTEM_STEPS = [
   },
   {
     num: "07",
-    title: "Sunday Extra Support",
+    title: "Free Sunday Extra Support",
     summary:
-      "Dedicated Sunday doubt and reinforcement sessions (10:00 AM to 2:00 PM) give students extra help with difficult concepts.",
+      "Dedicated Free Sunday doubt and reinforcement sessions (10:00 AM to 2:00 PM) give students extra help with difficult concepts.",
     parentOutcome: "Students never carry unresolved chapter doubts into a new week.",
   },
 ];
@@ -117,7 +117,7 @@ export function AcademicSystemSection() {
             Classroom Schedule &amp; Batch Standard
           </p>
           <h3 className="mt-2 text-xl font-semibold text-ink">
-            Operating Hours &amp; Sunday Support
+            Operating Hours &amp; Free Sunday Support
           </h3>
           <dl className="mt-5 divide-y divide-hairline border-y border-hairline text-sm">
             <div className="flex items-baseline justify-between gap-4 py-3">
@@ -127,7 +127,7 @@ export function AcademicSystemSection() {
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="font-medium text-ink">Sunday Extra Classes</dt>
+              <dt className="font-medium text-ink">Free Sunday Extra Classes</dt>
               <dd className="font-mono text-xs font-semibold text-ink">
                 10:00 AM to 2:00 PM
               </dd>

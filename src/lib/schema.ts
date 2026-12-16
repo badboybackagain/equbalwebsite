@@ -12,7 +12,7 @@ export function buildOrganizationSchema() {
     foundingDate: String(SITE_CONFIG.establishedYear),
     sameAs: [SITE_CONFIG.googleBusinessProfileUrl],
     description:
-      "Equbal Classes has offered specialist mathematics tuition in Kharadi, Pune, since 2015. It teaches Classes 7 to 12 across CBSE, ICSE / ISC, and HSC, with up to 20 students per batch, weekly tests, chapter assessments, and Free Sunday extra classes.",
+      "Equbal Classes has offered specialist mathematics tuition in Kharadi, Pune, since 2015. It teaches Classes 7 to 12 across CBSE, ICSE, and HSC, with up to 20 students per batch, weekly tests, chapter assessments, and Free Sunday extra classes.",
     address: {
       "@type": "PostalAddress",
       streetAddress: "Opposite Forest County, Gate No. 1, Kharadi",
@@ -74,7 +74,6 @@ export function buildPersonSchema() {
     knowsAbout: [
       "CBSE Mathematics",
       "ICSE Mathematics",
-      "ISC Mathematics",
       "HSC Mathematics",
       "Algebra",
       "Geometry",

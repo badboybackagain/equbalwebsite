@@ -89,7 +89,7 @@ export function ClassLandingPage({ info }: { info: ClassInfo }) {
                 </div>
                 <div className="flex justify-between py-2">
                   <dt className="text-muted">Extra Support</dt>
-                  <dd className="font-semibold text-ink">Sunday 10 AM to 2 PM</dd>
+                  <dd className="font-semibold text-ink">Free Sunday 10 AM to 2 PM</dd>
                 </div>
                 <div className="flex justify-between py-2">
                   <dt className="text-muted">Experience</dt>
@@ -253,7 +253,7 @@ export function ClassLandingPage({ info }: { info: ClassInfo }) {
 
       <CtaBand
         heading={`Enquire for Class ${info.grade} Maths Admission in Kharadi.`}
-        subtext="Up to 20 students per batch, with weekly tests and extra Sunday classes. We respond within 24 hours."
+        subtext="Up to 20 students per batch, with weekly tests and Free Sunday extra classes. We respond within 24 hours."
       />
 
       {/* FAQs */}

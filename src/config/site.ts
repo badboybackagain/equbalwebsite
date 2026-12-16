@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   locality: "Kharadi",
   postalCode: "411014",
   coursesSummary: "Mathematics for Classes 7 to 12",
-  boards: ["CBSE", "ICSE / ISC", "HSC"] as const,
+  boards: ["CBSE", "ICSE", "HSC"] as const,
   timings: {
     weekdays: "Monday to Saturday · 4:00 PM to 9:00 PM",
     sunday: "Free Sunday Extra Classes · 10:00 AM to 2:00 PM",

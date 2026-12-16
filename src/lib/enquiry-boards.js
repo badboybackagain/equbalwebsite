@@ -1,5 +1,5 @@
 const junior = ['CBSE', 'ICSE'];
-const senior = ['CBSE', 'ISC', 'HSC'];
+const senior = ['CBSE', 'ICSE', 'HSC'];
 export const enquiryBoards = [
   'CBSE',
   'ICSE',

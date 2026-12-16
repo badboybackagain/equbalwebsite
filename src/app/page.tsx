@@ -46,7 +46,7 @@ const COMPARISON_ROWS = [
   {
     dimension: "Doubt Support",
     general: "Academic support limited strictly to weekday timetable slots",
-    equbal: "Extra Sunday classes (10 AM to 2 PM) for help with difficult topics",
+    equbal: "Free Sunday extra classes (10 AM to 2 PM) for help with difficult topics",
   },
 ];
 
@@ -93,7 +93,7 @@ const PROGRAMME_STAGES = [
     stage: "Stage 03 · Classes 11 & 12",
     title: "Advanced Mathematical Thinking & Senior Boards",
     description:
-      "Supporting the transition from Class 10 to Class 11 and building a strong understanding of functions, calculus, vectors, and 3D geometry for CBSE, ISC, and HSC.",
+      "Supporting the transition from Class 10 to Class 11 and building a strong understanding of functions, calculus, vectors, and 3D geometry for CBSE, ICSE, and HSC.",
     links: [
       { label: "Class 11 Maths Tuition", href: "/class-11-maths-tuition/" },
       { label: "Class 12 Board Maths", href: "/class-12-maths-tuition/" },
@@ -268,7 +268,7 @@ export default function HomePage() {
                 Max 20 Students
               </p>
               <p className="text-xs text-muted">
-                Classes 7 to 12 · CBSE, ICSE / ISC, HSC
+                Classes 7 to 12 · CBSE, ICSE, HSC
               </p>
             </div>
             <div className="px-4 py-4 sm:px-5">
@@ -356,9 +356,9 @@ export default function HomePage() {
               Established in 2015 in Kharadi, Equbal Classes was built around one
               belief: when Mathematics is taught clearly in a smaller room,
               students stop fearing chapters and start thinking logically.
-              Equbal Sir teaches Classes 7 to 12 across CBSE, ICSE / ISC,
+              Equbal Sir teaches Classes 7 to 12 across CBSE, ICSE,
               and HSC, personally checking written steps,
-              tracking weekly tests, and guiding Sunday doubt sessions.
+              tracking weekly tests, and guiding Free Sunday doubt sessions.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -406,7 +406,7 @@ export default function HomePage() {
                 />
                 <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
                   A closer look at how small batches, calm mentorship, weekly
-                  written testing, and Sunday extra classes turn daily effort
+                  written testing, and Free Sunday extra classes turn daily effort
                   into lasting academic confidence.
                 </p>
               </div>
@@ -492,7 +492,7 @@ export default function HomePage() {
               </div>
               <p className="border-t border-hairline px-2 py-2.5 text-xs text-muted">
                 15 years of dedicated Mathematics mentorship across CBSE,
-                ICSE/ISC, and HSC batches.
+                ICSE, and HSC batches.
               </p>
             </div>
           </Reveal>
@@ -582,7 +582,7 @@ export default function HomePage() {
               </div>
               <p className="max-w-md text-sm text-muted">
                 Four consecutive years of proven Class 10 CBSE &amp; ICSE board
-                scores, built on weekly tests, a limit of 20 students per batch, and Sunday
+                scores, built on weekly tests, a limit of 20 students per batch, and Free Sunday
                 doubt support.
               </p>
             </div>
@@ -640,7 +640,7 @@ export default function HomePage() {
                   href="/icse-maths-tuition/"
                   className="rounded-full border border-hairline bg-canvas px-3 py-2 text-ink hover:border-accent/40 hover:text-accent"
                 >
-                  ICSE / ISC
+                  ICSE
                 </Link>
               </div>
             </div>

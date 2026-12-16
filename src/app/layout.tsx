@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Equbal Classes (equbalmaths.com). Specialist Mathematics tuition in Kharadi, Pune since 2015 with 15 years of teaching experience. Classes 7 to 12 across CBSE, ICSE / ISC, and HSC, with up to 20 students per batch, weekly tests, and Free Sunday extra classes.",
+    "Equbal Classes (equbalmaths.com). Specialist Mathematics tuition in Kharadi, Pune since 2015 with 15 years of teaching experience. Classes 7 to 12 across CBSE, ICSE, and HSC, with up to 20 students per batch, weekly tests, and Free Sunday extra classes.",
   alternates: {
     canonical: absoluteUrl("/"),
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: "Equbal Classes | Maths Tuition in Kharadi, Pune",
     description:
-      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC & HSC. 15 years of teaching experience and up to 20 students per batch.",
+      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE & HSC. 15 years of teaching experience and up to 20 students per batch.",
     images: [
       {
         url: absoluteUrl("/images/classroom/classroom-focused-study.webp"),
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Equbal Classes | Maths Tuition in Kharadi, Pune",
     description:
-      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC & HSC.",
+      "Specialist Mathematics tuition in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE & HSC.",
     images: [absoluteUrl("/images/classroom/classroom-focused-study.webp")],
   },
   robots: indexable

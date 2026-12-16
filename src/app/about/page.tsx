@@ -13,14 +13,14 @@ import {
 export const metadata: Metadata = {
   title: "About Equbal Classes | 15 Years of Teaching Mathematics in Kharadi, Pune",
   description:
-    "Established in 2015, Equbal Classes brings 15 years of dedicated Mathematics teaching in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE / ISC, and HSC.",
+    "Established in 2015, Equbal Classes brings 15 years of dedicated Mathematics teaching in Kharadi, Pune for Classes 7 to 12 across CBSE, ICSE, and HSC.",
   alternates: {
     canonical: absoluteUrl("/about/"),
   },
   openGraph: {
     title: "About Equbal Classes | Mathematics Specialist in Kharadi, Pune",
     description:
-      "Equbal Classes opened in 2015. It offers weekly tests and extra Sunday classes, with up to 20 students per batch.",
+      "Equbal Classes opened in 2015. It offers weekly tests and Free Sunday extra classes, with up to 20 students per batch.",
     url: absoluteUrl("/about/"),
   },
 };
@@ -98,7 +98,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-charcoal">
               We do not dilute classroom time across unrelated subjects. Every
-              class, test paper, and Sunday doubt session centres on
+              class, test paper, and Free Sunday doubt session centres on
               mathematical clarity.
             </p>
           </div>
@@ -119,10 +119,10 @@ export default function AboutPage() {
               03 · Continuous Testing
             </p>
             <h2 className="mt-2 text-xl font-semibold text-ink">
-              Weekly Tests &amp; Sunday Support
+              Weekly Tests &amp; Free Sunday Support
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-charcoal">
-              Chapter tests, weekly tests, and Sunday extra classes (10:00
+              Chapter tests, weekly tests, and Free Sunday extra classes (10:00
               AM to 2:00 PM) give students time to ask questions before exams.
             </p>
           </div>

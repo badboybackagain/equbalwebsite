@@ -28,7 +28,7 @@ export function Footer() {
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               15 years of dedicated mathematics teaching for Classes 7 to 12
-              across CBSE, ICSE / ISC, and HSC in Kharadi, Pune.
+              across CBSE, ICSE, and HSC in Kharadi, Pune.
             </p>
             <div className="mt-4 space-y-1.5 text-sm">
               <p className="font-medium text-ink">{SITE_CONFIG.addressLine}</p>
@@ -73,7 +73,7 @@ export function Footer() {
                   href="/icse-maths-tuition/"
                   className="hover:text-ink hover:underline"
                 >
-                  ICSE &amp; ISC Maths Tuition
+                  ICSE Maths Tuition
                 </Link>
               </li>
               <li>

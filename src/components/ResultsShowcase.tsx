@@ -56,9 +56,9 @@ const EVIDENCE_REASONS = [
     detail: "Weekly checks identify gaps during the term, well before preliminary board exams.",
   },
   {
-    metric: "Sundays",
+    metric: "Free Sundays",
     label: "Extra Doubt Classes",
-    detail: "Dedicated 10 AM to 2 PM Sunday sessions to reinforce difficult chapters.",
+    detail: "Dedicated 10 AM to 2 PM Free Sunday sessions to reinforce difficult chapters.",
   },
 ];
 

@@ -92,7 +92,7 @@ export function BoardLandingPage({ board }: { board: BoardInfo }) {
                 </div>
                 <div className="flex justify-between py-2">
                   <dt className="text-muted">Weekend Support</dt>
-                  <dd className="font-semibold text-ink">Sunday 10 AM to 2 PM</dd>
+                  <dd className="font-semibold text-ink">Free Sunday 10 AM to 2 PM</dd>
                 </div>
               </dl>
             </div>
@@ -221,7 +221,7 @@ export function BoardLandingPage({ board }: { board: BoardInfo }) {
 
       <CtaBand
         heading={`Looking for focused ${board.shortName} Maths classes in Kharadi?`}
-        subtext="Up to 20 students per batch, with weekly tests, chapter assessments, and extra Sunday support. We respond within 24 hours."
+        subtext="Up to 20 students per batch, with weekly tests, chapter assessments, and Free Sunday extra classes. We respond within 24 hours."
       />
 
       <section className="border-b border-hairline bg-canvas py-14 sm:py-16">

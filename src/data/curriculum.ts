@@ -66,7 +66,7 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
     shortName: "CBSE",
     title: "CBSE Maths Tuition in Kharadi, Pune (Classes 7 to 12) | Equbal Classes",
     metaDescription:
-      "CBSE Mathematics tuition in Kharadi, Pune for Classes 7 to 12 at Equbal Classes. Max 20 students per batch, weekly tests, Sunday extra support, and strong NCERT & competency exam prep.",
+      "CBSE Mathematics tuition in Kharadi, Pune for Classes 7 to 12 at Equbal Classes. Max 20 students per batch, weekly tests, Free Sunday extra support, and strong NCERT & competency exam prep.",
     heroHeadline: "CBSE Mathematics Built for Real Understanding and Confident Board Scores.",
     heroSubheadline:
       "For CBSE students in Classes 7 to 12. We explain core concepts, set weekly tests, and practise questions from NCERT textbooks and the NCERT Exemplar, along with case studies.",
@@ -84,7 +84,7 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
       {
         profile: "Students who hesitate to ask questions in coaching groups of 50",
         detail:
-          "Each CBSE batch has up to 20 students. Extra classes on Sundays from 10 AM to 2 PM give students time to revisit difficult topics.",
+          "Each CBSE batch has up to 20 students. Free extra classes on Sundays from 10 AM to 2 PM give students time to revisit difficult topics.",
       },
       {
         profile: "CBSE students in Classes 10 and 12 who want to finish their exam papers on time",
@@ -109,7 +109,7 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
           "We review each student’s written work regularly to catch sign errors and missing steps in their reasoning.",
       },
       {
-        title: "Sunday Extra Support (10 AM to 2 PM)",
+        title: "Free Sunday Extra Support (10 AM to 2 PM)",
         outcome:
           "Students can bring questions from their schoolwork and revisit chapters they find difficult.",
       },
@@ -134,8 +134,8 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
         detail: "Identify earlier calculation or algebra gaps and explain each CBSE chapter from first principles.",
       },
       {
-        phase: "2. Weekly Practice and Sunday Support",
-        detail: "Students solve problems in groups of up to 20, take weekly tests, and can bring questions to extra Sunday sessions.",
+        phase: "2. Weekly Practice and Free Sunday Support",
+        detail: "Students solve problems in groups of up to 20, take weekly tests, and can bring questions to Free Sunday extra sessions.",
       },
       {
         phase: "3. Structured Test Series",
@@ -163,14 +163,14 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
   icse: {
     slug: "icse",
     path: "/icse-maths-tuition/",
-    name: "ICSE & ISC Mathematics",
-    shortName: "ICSE / ISC",
-    title: "ICSE & ISC Maths Tuition in Kharadi, Pune (Classes 7 to 12) | Equbal Classes",
+    name: "ICSE Mathematics",
+    shortName: "ICSE",
+    title: "ICSE Maths Tuition in Kharadi, Pune (Classes 7 to 12) | Equbal Classes",
     metaDescription:
-      "Focused ICSE (Classes 7 to 10) & ISC (Classes 11 to 12) Maths tuition in Kharadi, Pune at Equbal Classes. Max 20 students per batch, weekly tests, and Sunday extra support.",
-    heroHeadline: "ICSE & ISC Maths Coaching Built for Precision, Breadth, and Calm Execution.",
+      "Focused ICSE (Classes 7 to 12) Maths tuition in Kharadi, Pune at Equbal Classes. Max 20 students per batch, weekly tests, and Free Sunday extra support.",
+    heroHeadline: "ICSE Maths Coaching Built for Precision, Breadth, and Calm Execution.",
     heroSubheadline:
-      "Designed for CISCE students (ICSE Classes 7 to 10 & ISC Classes 11 to 12) who need structured guidance across broad analytical topics, clean geometric proofs, and multistep problems.",
+      "Designed for ICSE students (Classes 7 to 12) who need structured guidance across broad analytical topics, clean geometric proofs, and multistep problems.",
     whoIsThisFor: [
       {
         profile: "ICSE students overwhelmed by the breadth of the syllabus",
@@ -183,21 +183,21 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
           "Weekly timed drills build accuracy on quick Section A items and clear step by step structure for multiconcept Section B questions.",
       },
       {
-        profile: "Class 11 & 12 ISC students stepping into higher Calculus and Section B/C topics",
+        profile: "Class 11 & 12 ICSE students stepping into higher Calculus and Section B/C topics",
         detail:
           "Smaller batches of up to 20 students ensure abstract functions, differentiation, and integration are understood rather than crammed.",
       },
       {
         profile: "Students who need extra practice on neat geometric reasons and calculation tables",
         detail:
-          "Teachers review students’ written work. Extra Sunday classes from 10 AM to 2 PM give students time to ask questions.",
+          "Teachers review students’ written work. Free Sunday extra classes from 10 AM to 2 PM give students time to ask questions.",
       },
     ],
     benefits: [
       {
-        title: "Dedicated CISCE Syllabus Alignment",
+        title: "Dedicated ICSE Syllabus Alignment",
         outcome:
-          "Lessons follow the pace and level of each syllabus, with ICSE for Classes 7 to 10 and ISC for Classes 11 to 12.",
+          "Lessons follow the pace and level of the ICSE syllabus for Classes 7 to 12.",
       },
       {
         title: "Cleaner Working & Fewer Calculation Slips",
@@ -210,9 +210,9 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
           "Check understanding of each topic before school preliminary exams.",
       },
       {
-        title: "Small Batches (Max 20) + Sunday Support",
+        title: "Small Batches (Max 20) + Free Sunday Support",
         outcome:
-          "Ample room for individual doubts during weekday batches and dedicated Sunday extra classes.",
+          "Ample room for individual doubts during weekday batches and dedicated Free Sunday extra classes.",
       },
     ],
     curriculumSnapshot: [
@@ -225,14 +225,14 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
         summary: "Commercial Maths, expansions, logarithms, deductive geometry, trigonometry, and Section A/B board prep.",
       },
       {
-        area: "ISC Senior Secondary (Classes 11 to 12)",
+        area: "ICSE Senior Secondary (Classes 11 to 12)",
         summary: "Relations, higher algebra, calculus, probability, and Section B/C vectors & 3D geometry.",
       },
     ],
     roadmap: [
       {
         phase: "1. Concept & Presentation Foundation",
-        detail: "Practise explaining each step clearly and presenting written work in line with CISCE marking expectations.",
+        detail: "Practise explaining each step clearly and presenting written work in line with ICSE marking expectations.",
       },
       {
         phase: "2. Weekly Tests and Chapter Assessments",
@@ -240,19 +240,19 @@ export const BOARDS_DATA: Record<BoardSlug, BoardInfo> = {
       },
       {
         phase: "3. Prelim & Board Test Series",
-        detail: "Full ICSE/ISC paper simulations build speed, calm question selection, and calculation stamina.",
+        detail: "Full ICSE paper simulations build speed, calm question selection, and calculation stamina.",
       },
     ],
     faqs: [
       {
-        question: "Do you teach both ICSE (Classes 7 to 10) and ISC (Classes 11 to 12)?",
+        question: "Do you teach ICSE Maths for both middle school and Classes 11 to 12?",
         answer:
-          "Yes. Equbal Classes teaches ICSE Mathematics for Classes 7 to 10 and ISC Mathematics for Classes 11 to 12 in Kharadi.",
+          "Yes. Equbal Classes teaches ICSE Mathematics from Classes 7 to 12 in Kharadi.",
       },
       {
         question: "My child switched to ICSE and finds Commercial Maths and Geometry tough. Can you help?",
         answer:
-          "Yes. Small batches (max 20 students) and Sunday extra classes (10 AM to 2 PM) help bridge foundational gaps smoothly.",
+          "Yes. Small batches (max 20 students) and Free Sunday extra classes (10 AM to 2 PM) help bridge foundational gaps smoothly.",
       },
       {
         question: "How do I enquire about batch availability and fees?",
@@ -304,14 +304,14 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "Confirm your child understands each chapter before the school term test exposes gaps.",
       },
       {
-        title: "Max 20 Students + Sunday Extra Classes",
+        title: "Max 20 Students + Free Sunday Extra Classes",
         outcome:
-          "Personal attention on notebook steps plus Sunday support (10 AM to 2 PM) whenever extra practice is needed.",
+          "Personal attention on notebook steps plus Free Sunday support (10 AM to 2 PM) whenever extra practice is needed.",
       },
     ],
     boardNote: [
       { board: "CBSE Class 7", path: "/cbse-maths-tuition/", fitSummary: "Clear explanations of integers, equations, ratios, and triangles based on the NCERT syllabus." },
-      { board: "ICSE Class 7", path: "/icse-maths-tuition/", fitSummary: "Broad CISCE pacing covering commercial arithmetic, algebraic products, and geometry." },
+      { board: "ICSE Class 7", path: "/icse-maths-tuition/", fitSummary: "Broad ICSE pacing covering commercial arithmetic, algebraic products, and geometry." },
     ],
     curriculumSnapshot: [
       { area: "Number & Sign Fluency", summary: "Negative numbers, fractions, decimals, and rational operations without guesswork." },
@@ -332,7 +332,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         question: "Will my child get individual attention if they are shy about asking questions?",
         answer:
-          "Yes. With up to 20 students per batch, the teacher can encourage quieter students to ask questions and review their work individually. Extra support is available on Sundays.",
+          "Yes. With up to 20 students per batch, the teacher can encourage quieter students to ask questions and review their work individually. Free Sunday support is available every week.",
       },
     ],
   },
@@ -361,7 +361,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         profile: "Parents preparing their child for the sharper pace of Class 9",
         detail:
-          "Structured chapter tests and Sunday extra classes help students strengthen their foundations before secondary school.",
+          "Structured chapter tests and Free Sunday extra classes help students strengthen their foundations before secondary school.",
       },
     ],
     benefits: [
@@ -383,7 +383,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     ],
     boardNote: [
       { board: "CBSE Class 8", path: "/cbse-maths-tuition/", fitSummary: "NCERT & Exemplar grounding in equations, quadrilaterals, factorisation, and mensuration." },
-      { board: "ICSE Class 8", path: "/icse-maths-tuition/", fitSummary: "Thorough CISCE practice in compound interest, inequations, sets, and solid figures." },
+      { board: "ICSE Class 8", path: "/icse-maths-tuition/", fitSummary: "Thorough ICSE practice in compound interest, inequations, sets, and solid figures." },
     ],
     curriculumSnapshot: [
       { area: "Algebraic Engine", summary: "Linear equations, identities, exponents, and confident factorisation." },
@@ -404,7 +404,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         question: "How are doubts resolved if my child misses a concept in school?",
         answer:
-          "Students can ask questions in class and revisit difficult topics in extra Sunday sessions from 10 AM to 2 PM.",
+          "Students can ask questions in class and revisit difficult topics in Free Sunday sessions from 10 AM to 2 PM.",
       },
     ],
   },
@@ -448,7 +448,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "Identify which specific chapter or theorem type is shaky months before annual finals.",
       },
       {
-        title: "Sunday Extra Support (10 AM to 2 PM)",
+        title: "Free Sunday Extra Support (10 AM to 2 PM)",
         outcome:
           "Extra weekend practice helps close gaps in algebra from Classes 7 and 8 while students work through their current Class 9 chapters.",
       },
@@ -476,7 +476,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         question: "What is the maximum batch size for Class 9?",
         answer:
-          "Each batch has up to 20 students. Students take weekly tests and can ask questions in extra Sunday classes.",
+          "Each batch has up to 20 students. Students take weekly tests and can ask questions in Free Sunday extra classes.",
       },
     ],
   },
@@ -505,7 +505,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         profile: "Students struggling with Trigonometry identities, Quadratic word problems, or Circle riders",
         detail:
-          "Concept teaching and extra Sunday classes (10 AM to 2 PM) give students more time to work through difficult topics.",
+          "Concept teaching and Free Sunday extra classes (10 AM to 2 PM) give students more time to work through difficult topics.",
       },
     ],
     benefits: [
@@ -536,7 +536,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     ],
     roadmap: [
       { phase: "1. Complete Conceptual Syllabus", detail: "Finish all board chapters clearly with chapter tests well ahead of school prelims." },
-      { phase: "2. Cumulative Revision & Doubts", detail: "Weekly tests + Sunday extra support target weak chapters and recurring error patterns." },
+      { phase: "2. Cumulative Revision & Doubts", detail: "Weekly tests + Free Sunday extra support target weak chapters and recurring error patterns." },
       { phase: "3. Board Test Series for the Full Syllabus", detail: "Timed mock exams graded with step marking in the board format to build calm execution." },
     ],
     faqs: [
@@ -557,12 +557,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-11-maths-tuition/",
     label: "Class 11 Maths Tuition",
     stageLabel: "Senior Secondary Transition",
-    title: "Class 11 Maths Tuition in Kharadi, Pune | CBSE, ISC & HSC | Equbal Classes",
+    title: "Class 11 Maths Tuition in Kharadi, Pune | CBSE, ICSE & HSC | Equbal Classes",
     metaDescription:
-      "Class 11 Maths tuition in Kharadi, Pune for CBSE, ISC, and HSC at Equbal Classes. Bridge the transition from Class 10 to Class 11 with max 20 students, weekly tests, and Sunday doubt support.",
+      "Class 11 Maths tuition in Kharadi, Pune for CBSE, ICSE, and HSC at Equbal Classes. Bridge the transition from Class 10 to Class 11 with max 20 students, weekly tests, and Free Sunday doubt support.",
     heroHeadline: "Handle the Steepest Jump in School Maths With Clarity From Class 10 to Class 11.",
     heroSubheadline:
-      "Designed for Class 11 students (CBSE, ISC & HSC) stepping into Functions, Radian Trigonometry, Combinatorics, Conics, and Limits without letting the syllabus pace overwhelm them.",
+      "Designed for Class 11 students (CBSE, ICSE & HSC) stepping into Functions, Radian Trigonometry, Combinatorics, Conics, and Limits without letting the syllabus pace overwhelm them.",
     whoIsThisFor: [
       {
         profile: "Strong Class 10 students suddenly shocked by the jump in Class 11 Maths difficulty",
@@ -577,7 +577,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         profile: "Students needing mentorship in small batches to ask 'why' on abstract chapters",
         detail:
-          "Max 20 students per batch and Sunday extra classes (10 AM to 2 PM) keep pace manageable and doubts resolved.",
+          "Max 20 students per batch and Free Sunday extra classes (10 AM to 2 PM) keep pace manageable and doubts resolved.",
       },
     ],
     benefits: [
@@ -599,7 +599,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     ],
     boardNote: [
       { board: "CBSE Class 11", path: "/cbse-maths-tuition/", fitSummary: "Sets, functions, trigonometry, complex numbers, P&C, conics, and limits & derivatives." },
-      { board: "ISC Class 11", path: "/icse-maths-tuition/", fitSummary: "CISCE Section A/B/C coverage from quadratic theory and conics to limits & statistics." },
+      { board: "ICSE Class 11", path: "/icse-maths-tuition/", fitSummary: "Section A/B/C coverage from quadratic theory and conics to limits & statistics." },
       { board: "HSC Class 11", path: "#enquire", fitSummary: "Full HSC Part 1 & Part 2 topics aligned to college unit and annual exams." },
     ],
     curriculumSnapshot: [
@@ -619,7 +619,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "Class 11 introduces higher abstraction at a steeper pace, with functions, radian trigonometry, combinatorics, and limits. Steady weekly guidance keeps it manageable.",
       },
       {
-        question: "Do you cover CBSE, ISC, and HSC Class 11?",
+        question: "Do you cover CBSE, ICSE, and HSC Class 11?",
         answer:
           "Yes, all three boards are supported in small batches of up to 20 students.",
       },
@@ -630,12 +630,12 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     path: "/class-12-maths-tuition/",
     label: "Class 12 Board Maths Tuition",
     stageLabel: "Senior Secondary Board",
-    title: "Class 12 Board Maths Tuition in Kharadi, Pune | CBSE, ISC & HSC | Equbal Classes",
+    title: "Class 12 Board Maths Tuition in Kharadi, Pune | CBSE, ICSE & HSC | Equbal Classes",
     metaDescription:
-      "Class 12 Board Maths tuition in Kharadi, Pune for CBSE, ISC, and HSC at Equbal Classes. Master Calculus, Vectors & Matrices with weekly tests, max 20 students, and structured board test series.",
+      "Class 12 Board Maths tuition in Kharadi, Pune for CBSE, ICSE, and HSC at Equbal Classes. Master Calculus, Vectors & Matrices with weekly tests, max 20 students, and structured board test series.",
     heroHeadline: "Master Class 12 Calculus, Vectors, and Matrices for Board Day.",
     heroSubheadline:
-      "Designed for Class 12 Board students (CBSE, ISC & HSC) seeking deep clarity in Differential & Integral Calculus, structured weekly testing, and board mock exams covering the full syllabus.",
+      "Designed for Class 12 Board students (CBSE, ICSE & HSC) seeking deep clarity in Differential & Integral Calculus, structured weekly testing, and board mock exams covering the full syllabus.",
     whoIsThisFor: [
       {
         profile: "Class 12 students who freeze on Integration or Differential Equations",
@@ -645,7 +645,7 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
       {
         profile: "Students who enter Class 12 unsure about Class 11 trigonometry or functions",
         detail:
-          "Early bridge reinforcement and Sunday extra classes (10 AM to 2 PM) fix essential Class 11 dependencies quickly.",
+          "Early bridge reinforcement and Free Sunday extra classes (10 AM to 2 PM) fix essential Class 11 dependencies quickly.",
       },
       {
         profile: "Board aspirants wanting disciplined evaluation of timed mock papers",
@@ -665,14 +665,14 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
           "Tracks retention across Part 1 and Part 2 continuously so no unit is left to the last month.",
       },
       {
-        title: "Small Batches (Max 20) + Sunday Support",
+        title: "Small Batches (Max 20) + Free Sunday Support",
         outcome:
           "Students can ask questions about difficult derivations, visualise 3D geometry, and work through board exam case studies.",
       },
     ],
     boardNote: [
       { board: "CBSE Class 12", path: "/cbse-maths-tuition/", fitSummary: "ITF, matrices, calculus, vectors & 3D, linear programming, probability, and case studies." },
-      { board: "ISC Class 12", path: "/icse-maths-tuition/", fitSummary: "CISCE Section A/B/C coverage across calculus, determinants, probability, and 3D/vectors." },
+      { board: "ICSE Class 12", path: "/icse-maths-tuition/", fitSummary: "Section A/B/C coverage across calculus, determinants, probability, and 3D/vectors." },
       { board: "HSC Class 12", path: "#enquire", fitSummary: "Complete HSC Maths 1 (Logic, Matrices, Vectors, 3D) & Maths 2 (Differentiation, Integration, DE)." },
     ],
     curriculumSnapshot: [
@@ -682,17 +682,17 @@ export const CLASSES_DATA: Record<GradeNumber, ClassInfo> = {
     ],
     roadmap: [
       { phase: "1. Class 11 Bridge + Calculus Core", detail: "Reinforce prerequisite trigonometry and build Calculus from strong roots." },
-      { phase: "2. Weekly Written Evaluation", detail: "Chapter and weekly tests with Sunday extra doubt resolution." },
-      { phase: "3. Board Test Series with Full Papers", detail: "Timed CBSE, ISC, or HSC mock papers with detailed step marking feedback." },
+      { phase: "2. Weekly Written Evaluation", detail: "Chapter and weekly tests with Free Sunday extra doubt resolution." },
+      { phase: "3. Board Test Series with Full Papers", detail: "Timed CBSE, ICSE, or HSC mock papers with detailed step marking feedback." },
     ],
     faqs: [
       {
         question: "What if my child's understanding of Class 11 trigonometry or limits was weak before starting Class 12?",
         answer:
-          "We reinforce essential Class 11 trigonometry, functions, and derivative basics early, with support from Sunday extra classes (10 AM to 2 PM), so Class 12 Calculus makes sense.",
+          "We reinforce essential Class 11 trigonometry, functions, and derivative basics early, with support from Free Sunday extra classes (10 AM to 2 PM), so Class 12 Calculus makes sense.",
       },
       {
-        question: "Are CBSE, ISC, and HSC Class 12 all taught?",
+        question: "Are CBSE, ICSE, and HSC Class 12 all taught?",
         answer:
           "Yes, each board's specific topics and question formats are covered in focused batches of up to 20 students.",
       },
@@ -707,9 +707,9 @@ export const HOME_FAQS = [
       "Equbal Classes (equbalmaths.com), established in 2015 and located opposite Forest County, Gate No. 1, Kharadi, Pune, specialises exclusively in Mathematics tuition for Classes 7 to 12, including dedicated Class 10 board preparation.",
   },
   {
-    question: "Which Maths classes in Kharadi support CBSE, ICSE / ISC, and HSC students?",
+    question: "Which Maths classes in Kharadi support CBSE, ICSE, and HSC students?",
     answer:
-      "Equbal Classes supports CBSE, ICSE (Classes 7 to 10), ISC (Classes 11 to 12), and HSC (Classes 11 to 12) students with practice aligned with each board, weekly tests, and chapter assessments.",
+      "Equbal Classes supports CBSE, ICSE, and HSC (Classes 11 to 12) students with practice aligned with each board, weekly tests, and chapter assessments.",
   },
   {
     question: "Is there Mathematics tuition near Forest County and EON IT Park?",
@@ -727,14 +727,14 @@ export const HOME_FAQS = [
       "Equbal Classes conducts regular weekly tests, chapter assessments, and structured test series so parents and students identify learning gaps long before school or board examinations.",
   },
   {
-    question: "Are Sunday extra Maths classes available in Kharadi?",
+    question: "Are Free Sunday extra Maths classes available in Kharadi?",
     answer:
       "Yes. Alongside Monday to Saturday operating hours (4:00 PM to 9:00 PM), Equbal Classes runs Free Sunday extra classes from 10:00 AM to 2:00 PM to answer questions and reinforce difficult topics.",
   },
   {
     question: "Where can parents enquire about Class 11 and 12 Mathematics tuition near Wagholi or Kharadi?",
     answer:
-      "Parents from Kharadi, Wagholi, Viman Nagar, Chandan Nagar, Keshav Nagar, and nearby areas can enquire directly with Equbal Classes online at equbalmaths.com or call +91 91758 91704 for Class 11 and 12 CBSE, ISC, and HSC Mathematics batches.",
+      "Parents from Kharadi, Wagholi, Viman Nagar, Chandan Nagar, Keshav Nagar, and nearby areas can enquire directly with Equbal Classes online at equbalmaths.com or call +91 91758 91704 for Class 11 and 12 CBSE, ICSE, and HSC Mathematics batches.",
   },
   {
     question: "What academic results has Equbal Classes reported?",

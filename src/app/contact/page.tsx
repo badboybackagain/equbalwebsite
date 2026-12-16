@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title:
     "Contact & Directions | Equbal Classes, Opposite Forest County, Gate No. 1, Kharadi",
   description:
-    "Contact Equbal Classes in Kharadi, Pune (+91 91758 91704). Address: Opposite Forest County, Gate No. 1, Kharadi. Timings: Monday to Saturday 4 to 9 PM, Sunday Extra Classes 10 AM to 2 PM.",
+    "Contact Equbal Classes in Kharadi, Pune (+91 91758 91704). Address: Opposite Forest County, Gate No. 1, Kharadi. Timings: Monday to Saturday 4 to 9 PM, Free Sunday Extra Classes 10 AM to 2 PM.",
   alternates: {
     canonical: absoluteUrl("/contact/"),
   },

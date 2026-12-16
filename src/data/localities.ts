@@ -13,7 +13,7 @@ export const KHARADI_LOCALITIES: LocalityNode[] = [
     zone: "Immediate Kharadi",
     relationship: "Central Equbal Classes Classroom in Kharadi",
     accessNote:
-      "This Kharadi classroom hosts all mathematics lessons for Classes 7 to 12, weekly tests, and extra Sunday support sessions.",
+      "This Kharadi classroom hosts all mathematics lessons for Classes 7 to 12, weekly tests, and Free Sunday extra classes.",
   },
   {
     id: "forest-county",
@@ -117,7 +117,7 @@ export const KHARADI_LOCALITIES: LocalityNode[] = [
     zone: "South & Across Mula Mutha",
     relationship: "Southwest across Mundhwa to Kharadi bridge",
     accessNote:
-      "Direct bridge connectivity across the river into Kharadi for regular weekday and Sunday classes.",
+      "Direct bridge connectivity across the river into Kharadi for regular weekday and Free Sunday classes.",
   },
   {
     id: "magarpatta",

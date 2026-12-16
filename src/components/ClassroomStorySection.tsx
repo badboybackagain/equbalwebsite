@@ -45,9 +45,9 @@ const STORY_PILLARS: StoryPillar[] = [
     id: "doubt-solving",
     num: "03",
     title: "Open Doubt Solving",
-    subtitle: "Weekdays and Sunday 10 AM to 2 PM",
+    subtitle: "Weekdays and Free Sunday 10 AM to 2 PM",
     description:
-      "Questions are welcomed without hesitation in class, backed by dedicated Sunday extra classes for unresolved chapters.",
+      "Questions are welcomed without hesitation in class, backed by dedicated Free Sunday extra classes for unresolved chapters.",
     parentNote: "No student carries an unclear concept into the following week.",
     image: "/images/classroom/story-doubt-solving.webp",
     alt: "Students discussing and clarifying Mathematics exercises together in a supportive Kharadi classroom",
