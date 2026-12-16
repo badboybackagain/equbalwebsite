@@ -79,6 +79,12 @@ export function LeadForm({
     setSubmitting(true);
 
     try {
+      const resolvedSourcePage =
+        sourcePage && sourcePage !== "/"
+          ? sourcePage
+          : typeof window !== "undefined" && window.location?.pathname
+            ? window.location.pathname
+            : sourcePage;
       const body = JSON.stringify({
         parentName: form.parentName.trim(),
         phone: form.parentMobile.trim(),
@@ -87,6 +93,7 @@ export function LeadForm({
         message: form.message.trim(),
         consent: form.consent,
         website: typeof website === "string" ? website : "",
+        sourcePage: resolvedSourcePage,
       });
       if (previousRequest.current?.body !== body) {
         previousRequest.current = { id: crypto.randomUUID(), body };

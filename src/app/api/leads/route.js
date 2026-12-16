@@ -20,7 +20,9 @@ const fieldMessages = {
   consent: 'Confirm that we may use your details to respond to this enquiry.',
 };
 
-function sourcePage(request) {
+function sourcePage(request, bodySourcePage) {
+  const fromBody = verifiedSourcePage(bodySourcePage);
+  if (fromBody) return fromBody;
   try {
     const referrer = new URL(request.headers.get('referer'));
     if (referrer.origin !== request.headers.get('origin')) return undefined;
@@ -46,7 +48,7 @@ export async function POST(request) {
       const quota = await consumeRateLimit('intake', 'all', { limit: 8, windowMs: 10 * 60_000 });
       if (!quota.allowed) return respond({ error: 'Too many enquiries. Please try again later.' }, 429, { 'Retry-After': String(quota.retryAfter) });
     }
-    const stored = await repository.accept(id.data, { ...parsed.data, sourcePage: sourcePage(request) });
+    const stored = await repository.accept(id.data, { ...parsed.data, sourcePage: sourcePage(request, parsed.data.sourcePage) });
     if (stored.conflict) return respond({ error: 'This submission has already been used for a different enquiry.' }, 409);
 
     if (stored.created) after(async () => {

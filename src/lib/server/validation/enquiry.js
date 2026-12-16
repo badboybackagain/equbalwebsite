@@ -20,6 +20,7 @@ export const enquiry = z.strictObject({
   message: message.default(''),
   consent: z.literal(true, { error: 'Confirm that we may use your details to respond to this enquiry.' }),
   website: z.literal('').default(''),
+  sourcePage: z.string().max(100).optional(),
 }).refine(({ grade, board }) => boardsForGrade(grade).includes(board), {
   path: ['board'], message: 'Select a board available for this class.',
 });
