@@ -176,9 +176,6 @@ export function Footer() {
             <Link href="/contact/" className="hover:text-ink">
               Contact
             </Link>
-            <Link href="/submissions/" className="hover:text-ink">
-              Staff Dashboard
-            </Link>
           </div>
         </div>
       </div>
