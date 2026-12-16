@@ -61,13 +61,6 @@ export function Header() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <a
-            href={getPhoneHref()}
-            onClick={() => trackEvent("phone_click", { location: "header" })}
-            className="hidden text-sm font-medium text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink xl:inline"
-          >
-            {SITE_CONFIG.phoneDisplay}
-          </a>
           <AdmissionLink
             location="header_cta"
             className="rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-canvas transition-colors hover:bg-accent"
