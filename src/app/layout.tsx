@@ -70,13 +70,14 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-canvas font-sans text-charcoal antialiased">
         {gaId && (
           <>
+            {/* This Google tag is linked to GTM-PCCPTQZK and includes automatic page views. */}
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; window.gtag = window.gtag || function(){window.dataLayer.push(arguments);}; window.gtag('js', new Date());`}
+            </Script>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtm.js?id=${gaId}`}
               strategy="afterInteractive"
             />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
-            </Script>
           </>
         )}
         <MotionProvider>

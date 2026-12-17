@@ -32,7 +32,7 @@ export const SITE_CONFIG = {
   phoneDisplay: "+91 91758 91704",
   phoneE164: "+919175891704",
   teacherName: "Equbal Sir",
-  gaMeasurementId: "",
+  gaMeasurementId: "G-TT22MJ2ZV8",
 } as const;
 
 export function getPhoneHref(): string {
